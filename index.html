@@ -1,33 +1,99 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mohammed Hamdan | AI Researcher & Engineer</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
-    <header>
-        <h1>Mohammed Hamdan</h1>
-        <p>AI Researcher | Machine Learning Engineer | Ph.D.</p>
-    </header>
-    <nav>
-        <ul>
-            <li><a href="index.html">Home</a></li>
-            <li><a href="portfolio/">Research portfolio</a></li>
-            <li><a href="portfolio/#projects">Projects</a></li>
-            <li><a href="https://www.linkedin.com/in/mohammed-hamdan-b4545316a/recent-activity/all/">Posts</a></li>
-            <li><a href="https://www.linkedin.com/in/mohammed-hamdan-b4545316a/">Contact</a></li>
+---
+layout: default
+title: "Mohammed Hamdan, Ph.D. | AI Researcher"
+description: "Short CV of Mohammed Hamdan, AI researcher in Montréal: latest updates, roles, publications and projects in trustworthy AI, LLM agents and document understanding."
+css: /assets/cv.css
+---
+{%- comment -%}
+  The short CV. All text comes from the files in _data/: see README.md for how to update it.
+{%- endcomment -%}
+{% assign me = site.data.profile %}
+{%- assign updates = "" | split: "" -%}
+{%- assign days = site.data.news | group_by_exp: "n", "n.date | append: ''" | sort: "name" | reverse -%}
+{%- for day in days %}{% for n in day.items %}{% assign updates = updates | push: n %}{% endfor %}{% endfor -%}
+    <section class="cv-hero shell" aria-labelledby="name">
+      <div>
+        <p class="kicker"><span class="kicker-rule" aria-hidden="true"></span>{{ me.headline }}, {{ me.degree }}</p>
+        <h1 id="name">{{ me.name | replace: " ", " <br>" }}<span class="print-inline">, {{ me.degree }}</span><span class="period">.</span></h1>
+        <p class="tagline print-only">{{ me.tagline }}</p>
+        <p class="lead">{{ me.lead }}</p>
+        <p class="location"><svg class="icon" aria-hidden="true"><use href="#i-location"/></svg>{{ me.location }}</p>
+        <div class="cv-actions">
+          <a class="button primary" href="/cv/"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>Full CV</a>
+          <a class="button secondary" href="/portfolio/"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg>Portfolio</a>
+          <button class="button secondary requires-js" type="button" data-print>Save as PDF</button>
+        </div>
+        {% include contact.html me=me %}
+      </div>
+      {% if updates.size > 0 %}
+      <aside class="updates" aria-labelledby="updates-title">
+        <div class="updates-head"><h2 id="updates-title">Latest updates</h2>{% if me.posts_url %}<a class="section-link" href="{{ me.posts_url }}"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg>Posts</a>{% endif %}</div>
+        <ul class="update-list">
+          {% for n in updates limit: 5 %}{% include update.html item=n %}
+          {% endfor %}
         </ul>
-    </nav>
-    <section>
-        <h2>Welcome!</h2>
-        <p>I'm a passionate AI researcher and engineer specializing in machine learning and computer vision.</p>
-        <p><a href="portfolio/">See my research portfolio</a>: projects, team work and publications.</p>
+        {% if updates.size > 5 %}
+        <details class="more-projects"><summary>Earlier updates <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <ul class="update-list">
+            {% for n in updates offset: 5 %}{% include update.html item=n %}
+            {% endfor %}
+          </ul>
+        </details>
+        {% endif %}
+      </aside>
+      {% endif %}
     </section>
-    <footer>
-        <p>© 2025 Mohammed Hamdan | <a href="https://github.com/mhhamdan">GitHub</a> | <a href="https://www.linkedin.com/in/mohammed-hamdan-b4545316a/">LinkedIn</a></p>
-    </footer>
-</body>
-</html>
 
+    <div class="cv-body shell">
+      <section class="cv-section" aria-labelledby="experience-title">
+        <header><h2 id="experience-title">Experience</h2><a class="section-link" href="/cv/#experience">Roles in detail</a></header>
+        <div>
+          {% assign roles = site.data.experience | where: "short_cv", true %}{% for r in roles %}
+          <article class="entry role">
+            <p class="when">{{ r.dates }}</p>
+            <div><h3><a href="/cv/#{{ r.id }}">{{ r.role }}</a></h3><p class="org">{{ r.org }}</p><p class="what">{{ r.summary }}</p></div>
+          </article>
+          {% endfor %}
+        </div>
+      </section>
+
+      <section class="cv-section" aria-labelledby="papers-title">
+        <header><h2 id="papers-title">Selected publications</h2><a class="section-link" href="/cv/#publications">All {{ site.data.publications | size }} publications</a></header>
+        <div>
+          {% assign papers = site.data.publications | where: "short_cv", true %}{% for p in papers %}
+          <article class="entry paper">
+            <p class="when">{{ p.year }}</p>
+            <div><h3>{% include linked.html url=p.url text=p.title %}</h3><p class="org">{% include authors.html names=p.authors %}</p><p class="what">{% include venue.html paper=p %}</p></div>
+          </article>
+          {% endfor %}
+        </div>
+      </section>
+
+      <section class="cv-section" aria-labelledby="projects-title">
+        <header><h2 id="projects-title">Selected projects</h2><a class="section-link" href="/portfolio/#projects">Full portfolio</a></header>
+        <div class="tiles">
+          {% assign projects = site.data.projects | where: "short_cv", true %}{% for p in projects %}
+          <article><h3><a href="/portfolio/#{{ p.id }}">{{ p.name }}</a></h3><p>{{ p.summary }}</p></article>
+          {% endfor %}
+        </div>
+      </section>
+
+      <section class="cv-section" aria-labelledby="education-title">
+        <header><h2 id="education-title">Education</h2></header>
+        <div>
+          {% for e in site.data.education %}
+          <article class="entry role">
+            <p class="when">{{ e.dates }}</p>
+            <div><h3>{{ e.short | default: e.degree }}</h3><p class="org">{{ e.school }}</p></div>
+          </article>
+          {% endfor %}
+        </div>
+      </section>
+
+      <section class="cv-section" aria-labelledby="skills-title">
+        <header><h2 id="skills-title">Skills</h2></header>
+        {% include skills.html %}
+      </section>
+
+      <p class="cv-end">This is the short version. The <a href="/cv/">full CV</a> has every role, publication, award and course, and the <a href="/portfolio/">portfolio</a> shows the projects in detail.</p>
+    </div>

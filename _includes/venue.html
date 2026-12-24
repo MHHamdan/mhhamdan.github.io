@@ -1,0 +1,4 @@
+{%- comment -%} "Venue · status", or the kind of paper when it has no status. {%- endcomment -%}
+{%- assign kind = include.paper.kind | default: "publication" | replace: "-", " " | capitalize -%}
+{%- if kind == "Journal" %}{% assign kind = "Journal article" %}{% elsif kind == "Conference" or kind == "Workshop" %}{% assign kind = kind | append: " paper" %}{% endif -%}
+{% if include.paper.venue %}{{ include.paper.venue }} · {% endif %}{{ include.paper.status | default: kind }}

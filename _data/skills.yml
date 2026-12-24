@@ -1,0 +1,9 @@
+# One row per group, on both CV pages.
+- group: AI and evaluation
+  items: LLMs, VLMs, RAG, agentic workflows (LangGraph, LangChain, CrewAI), conformal prediction, calibration, OOD evaluation, benchmark auditing, MAPPO
+- group: Machine learning
+  items: PyTorch, PyTorch Lightning, TensorFlow, Hugging Face, LoRA/QLoRA, CLIP, BLIP, JEPA
+- group: Research engineering
+  items: Python, SQL, FastAPI, Docker, Podman, SLURM, multi-GPU training on H100
+- group: Cloud and platform
+  items: Azure, AWS, GCP, Terraform, Kubernetes (AKS, EKS), CI/CD, PowerShell, Bash

@@ -86,3 +86,18 @@ window.addEventListener("scroll", scheduleSectionUpdate, { passive: true });
 window.addEventListener("resize", scheduleSectionUpdate);
 window.addEventListener("hashchange", scheduleSectionUpdate);
 markCurrentSection();
+
+// The CV pages link to single projects; open the folded list when the target is inside it.
+function revealTarget() {
+  const target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  const folded = target && target.closest("details:not([open])");
+  if (!folded) return;
+  folded.open = true;
+  target.scrollIntoView();
+}
+window.addEventListener("hashchange", revealTarget);
+revealTarget();
+
+for (const button of document.querySelectorAll("[data-print]")) {
+  button.addEventListener("click", () => window.print());
+}

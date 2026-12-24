@@ -1,0 +1,6 @@
+# Site settings. To update the CV, edit the files in _data/ instead (see README.md).
+title: Mohammed Hamdan
+url: https://mhhamdan.github.io
+baseurl: ""
+timezone: America/Toronto
+exclude: [README.md, Gemfile, Gemfile.lock, vendor]

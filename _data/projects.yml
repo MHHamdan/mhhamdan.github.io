@@ -1,0 +1,269 @@
+# Projects. The portfolio page shows all of them, in this order; the full CV lists each in one line.
+#
+#   summary       one line for the CV pages
+#   description   the longer text on the portfolio page (leave it out to reuse "summary")
+#   short_cv: true   also shows the project on the home page
+#   team: true       marks team work, so the label is coloured differently
+#   section       leave it out and the project goes under "More projects".
+#                 "featured" and "handwriting" are the large cards: they use problem / my_part / built
+#                 and can name an artwork file from _includes/art/ in "art"
+
+- id: calidoc
+  name: CaliDoc
+  url: https://github.com/MHHamdan/CaliDoc
+  section: featured
+  art: calidoc.html
+  tag: My research · with Prof. Mohamed Cheriet
+  short_cv: true
+  label: Field-level calibration
+  summary: >-
+    Calibration and auditing for document extraction: every extracted field is passed, sent to
+    review or withheld, and likely annotation errors are flagged.
+  problem: >-
+    A model can be confident about each word but still return a wrong total or date. Downstream
+    systems use whole fields, so that is what needs a reliability check.
+  my_part: >-
+    I designed the method, ran the experiments, and wrote the code, the paper and the demo.
+  built: >-
+    A calibration layer that sends each extracted field to pass, review or abstain, plus an audit
+    that flags likely annotation errors. It is evaluated on four receipt and form datasets.
+  links:
+    - {label: Code, icon: github, url: "https://github.com/MHHamdan/CaliDoc"}
+    - {label: Try notebook, icon: play, url: "https://colab.research.google.com/github/MHHamdan/CaliDoc/blob/main/notebooks/CaliDoc_WACV2027_Demo.ipynb"}
+    - {label: Models, icon: link, url: "https://huggingface.co/collections/MHamdan/calidoc-wacv-2027-6ad41a62c6a81846dfeb44b4"}
+
+- id: investmentiq
+  name: InvestmentIQ
+  url: https://github.com/MHHamdan/InvestmentIQ
+  section: featured
+  art: investmentiq.html
+  tag: Team capstone, Agentic AI course · 3 people · 2025
+  team: true
+  label: Multi-agent orchestration
+  summary: >-
+    Multi-agent investment analysis: five specialist agents feed a signal-fusion step, with a debate
+    step when their signals conflict. I was lead architect.
+  problem: >-
+    Investment signals come from financial statements, analyst ratings and news, and they often
+    disagree. We wanted one system that weighs them and explains its recommendation.
+  my_part: >-
+    I was lead architect. I designed the multi-agent structure, built the LangGraph workflow and
+    orchestration, and connected it to the Streamlit dashboard. I also merged my teammates’ agents
+    into the main branch.
+  built: >-
+    Five specialist agents feed a signal-fusion step. When their signals conflict, a debate step
+    runs before the recommendation. In the released code, the financial and market agents use live
+    market data, and the other three use sample data by default.
+  credit: >-
+    Team credit: Murthy Vanapalli built the market-data integration, price targets and
+    recommendation thresholds. Ameya built the qualitative-analysis agent.
+  links:
+    - {label: Code, icon: github, url: "https://github.com/MHHamdan/InvestmentIQ"}
+    - {label: Workflow graph, icon: file, url: "https://github.com/MHHamdan/InvestmentIQ/blob/main/core/investment_graph.py"}
+
+- id: auralynq
+  name: Auralynq-RAG
+  url: https://github.com/MHHamdan/Auralynq-RAG
+  section: featured
+  art: auralynq.html
+  tag: Independent open source · 2026
+  short_cv: true
+  label: Grounded answers over PDFs
+  summary: >-
+    Local-first question answering over PDFs, by text or voice, where each citation opens the page
+    with the supporting region outlined.
+  problem: >-
+    Most document chat tools give you an answer and a file name. You still have to find the
+    supporting passage yourself.
+  my_part: >-
+    I built it on my own: retrieval, the agentic answer loop, the grounding layer, the voice input
+    and the web interface.
+  built: >-
+    A local-first system you can also query by voice. Each citation in an answer opens the PDF page
+    with the supporting region outlined. If a passage has no stored coordinates, the system shows
+    the whole page and labels the citation as page-level.
+  note: >-
+    The Hugging Face demo is currently paused. The repository runs locally without a GPU or API
+    keys.
+  links:
+    - {label: Code, icon: github, url: "https://github.com/MHHamdan/Auralynq-RAG"}
+    - {label: Grounding code, icon: file, url: "https://github.com/MHHamdan/Auralynq-RAG/blob/main/auralynq/grounding/resolver.py"}
+
+- id: fasterhand
+  name: FasterHAND
+  url: https://github.com/MHHamdan/Faster-HAND
+  section: handwriting
+  art: fasterhand.html
+  tag: My research · with A. Rahiche and M. Cheriet
+  short_cv: true
+  label: Document layout
+  summary: >-
+    Reads a handwritten page as one sequence of characters and layout tokens, in reading order,
+    without segmenting it first.
+  problem: >-
+    Handwritten pages mix body text, marginal notes and several columns. Most pipelines segment the
+    page first, and segmentation errors carry into the transcription.
+  my_part: >-
+    I wrote the model, training and evaluation code, trained the released weights, and built the
+    demo.
+  built: >-
+    A model that reads a page as one sequence of characters and layout tokens in reading order. It
+    is compared with the public DAN weights on READ 2016 under the same protocol, on one, two and
+    three pages at a time.
+  links:
+    - {label: Code, icon: github, url: "https://github.com/MHHamdan/Faster-HAND"}
+    - {label: Try notebook, icon: play, url: "https://colab.research.google.com/github/MHHamdan/Faster-HAND/blob/main/demo/FasterHAND_demo.ipynb"}
+    - {label: HAND preprint, icon: file, url: "https://arxiv.org/abs/2412.18981"}
+
+- id: htr-jand
+  name: HTR-JAND
+  url: https://github.com/MHHamdan/htrjand
+  section: handwriting
+  art: htr-jand.html
+  tag: My research · with A. Rahiche and M. Cheriet
+  label: Handwriting recognition
+  summary: >-
+    A compact handwritten-line recognizer trained by a larger teacher model and evaluated on five
+    public datasets.
+  problem: >-
+    Accurate line recognizers are often too large to run cheaply on big archives.
+  my_part: >-
+    I designed the architecture and the distillation setup, ran the experiments, and released the
+    code and models.
+  built: >-
+    A compact line recognizer that a larger teacher model trains. It is evaluated on IAM, RIMES,
+    Bentham, Washington and Saint Gall.
+  links:
+    - {label: Code, icon: github, url: "https://github.com/MHHamdan/htrjand"}
+    - {label: Try notebook, icon: play, url: "https://colab.research.google.com/github/MHHamdan/htrjand/blob/main/notebooks/HTR_JAND_Demo.ipynb"}
+    - {label: Preprint, icon: file, url: "https://arxiv.org/abs/2412.18524"}
+
+- id: sage
+  name: SAGE
+  url: https://github.com/MHHamdan/SAGE
+  tag: Research · journal paper
+  summary: >-
+    Framework for evaluating LLM agents as they behave in deployment: stability, cost, exposure at
+    tool boundaries and corrective action. I wrote the reference implementation.
+  description: >-
+    A framework for evaluating LLM agents the way they behave in deployment: stability over long
+    runs, operating cost, exposure at tool and protocol boundaries, and the effect of corrective
+    action. I wrote the reference implementation that accompanies the IEEE TAI paper.
+
+- id: marl-iotp
+  name: MARL-IoTP
+  url: https://github.com/MHHamdan/MARL_for_IoT
+  tag: Research · conference paper
+  summary: >-
+    Multi-agent reinforcement learning in which IoT devices choose perception models and edge
+    servers allocate compute. I wrote the simulation and training code.
+  description: >-
+    Multi-agent reinforcement learning in which IoT devices choose perception models and edge
+    servers allocate compute, with a learned message channel between them. I am the first author and
+    wrote the simulation and training code.
+
+- id: scale
+  name: SCALE
+  url: https://github.com/MHHamdan/TopK-TarMAC
+  tag: Research · under review
+  summary: >-
+    Measures when sparse attention between agents actually reduces latency on GPUs, including the
+    cost of choosing which peers to keep.
+  description: >-
+    Measures when sparse attention between agents actually reduces latency on GPUs, and counts the
+    cost of choosing which peers to keep. The repository holds the code, kernels and measurement
+    records for a manuscript under review.
+
+- id: curriculum-learning
+  name: Curriculum learning for documents
+  url: https://github.com/MHHamdan/Architecture-Agnostic-Document-Understanding
+  tag: Research · conference paper
+  summary: >-
+    Tests whether a progressive data schedule shortens training for BERT and LayoutLMv3 across six
+    document datasets.
+  description: >-
+    Tests whether a progressive data schedule shortens training for BERT and LayoutLMv3 across six
+    document datasets. Matched-compute baselines and ablations show where the saving comes from.
+    Published at ICAART 2026.
+
+- id: rose-explorer
+  name: ROSE Explorer
+  url: https://mhhamdan.github.io/rose-explorer/
+  tag: Teaching · independent
+  summary: >-
+    Eleven notebooks and an interactive app that explain and check every equation of a survey of
+    generative models.
+  description: >-
+    Eleven notebooks that explain and check in code every equation of a survey of generative models,
+    plus an interactive app with seven demos covering sampling, decoding and evaluation.
+
+- id: repomarshal
+  name: RepoMarshal
+  url: https://github.com/MHHamdan/repo-marshal
+  tag: Independent open source · 2026
+  short_cv: true
+  summary: >-
+    Works out which checks a code change needs, runs them, and returns a verdict that never counts
+    “could not check” as a pass.
+  description: >-
+    Reads the change a coding agent made and works out which checks it needs, with a reason for each
+    one it skips. It then runs them and returns pass, fail, unknown or blocked, and never counts
+    “could not check” as a pass. Python, on PyPI, with hooks for Claude Code and an MCP server.
+
+- id: kcna-lab
+  name: KCNA Interactive Learning Lab
+  url: https://mhhamdan.github.io/KCNA/
+  tag: Teaching · independent
+  summary: >-
+    Study platform for the Kubernetes and Cloud Native Associate exam, with lessons, a simulated
+    terminal, practice exams and a grounded AI tutor.
+  description: >-
+    A study platform for the Kubernetes and Cloud Native Associate exam: 41 lessons, 262 original
+    practice questions, a simulated kubectl terminal and timed mock exams. An AI tutor answers from
+    the lesson content and cites it. The project is unofficial and not affiliated with the CNCF.
+
+- id: vectorsphere
+  name: VectorSphere
+  url: https://github.com/MHHamdan/VectorSphere
+  tag: Independent
+  description: >-
+    A semantic search system that combines vector search, keyword retrieval and reranking.
+
+- id: shl-2026
+  name: "SHL Challenge 2026: FeatureFlyers"
+  url: https://github.com/MHHamdan/Sussex-Huawei-Locomotion-Challenge-2026
+  tag: Team challenge entry · 5 people · 2026
+  team: true
+  summary: >-
+    Recognizes eight transport and locomotion modes from phone sensors with frozen foundation
+    models. I built the staged pipeline behind the team’s final ensemble.
+  description: >-
+    Recognizes eight transport and locomotion modes from phone sensor data, with frozen foundation
+    models as the challenge requires. I maintained the team repository and built the staged pipeline
+    that ends in the team’s final LightGBM ensemble. The team’s primary contact was Ahmed Bali.
+
+- id: deep-tsundoku
+  name: Deep Tsundoku
+  url: https://github.com/jay-jojo-cheng/deep-tsundoku
+  tag: Team project · 2022
+  team: true
+  summary: >-
+    Recommends books from a photo of a bookshelf. I contributed the first baseline recommenders and
+    a Donut fine-tuning run.
+  description: >-
+    Finds and recommends books from a photo of a bookshelf. I contributed the first baseline
+    recommenders, built on TF-IDF and Word2Vec, and a Donut fine-tuning run. Teammates built the
+    deployed spine reader, the book-cover model and the final recommender.
+
+- id: kaggle
+  name: Kaggle notebooks
+  url: https://www.kaggle.com/mohammedhamdan
+  tag: Competitions
+  summary: >-
+    Feedback Prize – English Language Learning (2022) and GPT-OSS-20B red-teaming (2025).
+  description: >-
+    [Feedback Prize – English Language
+    Learning](https://github.com/MHHamdan/Kaggle-Competition-Feedback-Prize---English-Language-Learning)
+    (2022): a DeBERTa scoring pipeline adapted from a credited public notebook. [GPT-OSS-20B
+    red-teaming](https://github.com/MHHamdan/Kaggle) (2025): my findings and the tools I used to
+    reproduce them.

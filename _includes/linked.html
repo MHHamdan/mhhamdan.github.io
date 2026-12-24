@@ -1,0 +1,2 @@
+{%- comment -%} A title that links to its page, or plain text when there is no link yet. {%- endcomment -%}
+{%- if include.url %}<a href="{{ include.url }}">{{ include.text }}</a>{% else %}{{ include.text }}{% endif -%}

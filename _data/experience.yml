@@ -1,0 +1,86 @@
+# Roles, newest first. Every role is on the full CV.
+#   short_cv: true   also shows it on the home page, using "summary"
+#   earlier: true    shows it as a single line under "Earlier roles"
+
+- id: york
+  role: Visiting Postdoctoral Researcher
+  org: York University, Lassonde School of Engineering
+  place: Toronto
+  dates: 2026 – present
+  short_cv: true
+  summary: Multimodal extraction and evidence-linked review of geotechnical documents.
+  highlights:
+    - Develop multimodal extraction and evidence-linked review of geotechnical documents with Prof. Rashid Bashir and collaborators.
+    - Design benchmark, validation and audit workflows for reliable output.
+    - Evaluate multimodal model outputs against source evidence, investigate unsupported predictions, and run large-scale GPU inference on research computing infrastructure.
+
+- id: sita
+  role: Cloud / Platform Infrastructure Engineer
+  org: SITA
+  place: Montréal
+  dates: 2025 – present
+  short_cv: true
+  summary: Cloud infrastructure and automation on Azure, AWS and VMware with Terraform and Kubernetes.
+  highlights:
+    - Design, build and maintain cloud infrastructure across Azure, AWS and VMware with Terraform.
+    - Operate Kubernetes clusters (AKS, EKS) and develop CI/CD pipelines for automated deployment.
+    - Wrote PowerShell automation that cut a recurring two-hour process to about ten minutes.
+    - Produce design documentation and runbooks with engineering, security and operations teams.
+
+- id: levio
+  role: AI Consultant (part-time)
+  org: Levio
+  place: Montréal
+  dates: 2025 – 2026
+  short_cv: true
+  summary: Agentic RAG and multi-agent retrieval systems with LangGraph, LangChain and CrewAI.
+  highlights:
+    - Built agentic RAG and multi-agent retrieval systems with LangGraph, LangChain and CrewAI.
+    - Developed API-integrated ingestion, vector search and knowledge-graph workflows.
+    - Wrote technical assessments and recommendations for client teams.
+
+- id: ets-postdoc
+  role: Postdoctoral Researcher (part-time)
+  org: ÉTS Montréal, Synchromedia Laboratory
+  dates: 2025 – 2026
+  short_cv: true
+  summary: Transformer architectures for vision-language and document analysis.
+  highlights:
+    - Designed and implemented transformer architectures for vision-language and document analysis in PyTorch.
+    - Supervised graduate students on design, code and experiments.
+
+- id: ets-phd
+  role: Ph.D. Researcher and Lab Infrastructure Administrator
+  org: ÉTS Montréal, Synchromedia Laboratory
+  dates: 2019 – 2024
+  short_cv: true
+  summary: Attention architectures for handwriting recognition and page layout; ran the lab’s GPU resources.
+  highlights:
+    - Designed hierarchical and joint-attention architectures for document layout analysis, handwriting recognition and vision-language modelling.
+    - Developed pipelines to validate and convert ground-truth annotations.
+    - Administered the laboratory’s GPU resources from 2020 and trained models on Digital Research Alliance of Canada and Calcul Québec clusters (Narval, Niagara, Mist).
+    - Built the laboratory’s public website (2022).
+
+- id: kau-council
+  earlier: true
+  role: Administrative Assistant
+  org: Scientific Council, King Abdulaziz University, Jeddah
+  dates: 2016 – 2017
+
+- id: jeddah-web
+  earlier: true
+  role: Web Application Developer (ASP.NET, C#)
+  org: Transportation company, Jeddah
+  dates: 2014 – 2016
+
+- id: kau-water
+  earlier: true
+  role: Research Assistant
+  org: Water Research Centre, King Abdulaziz University, Jeddah
+  dates: "2015"
+
+- id: hail
+  earlier: true
+  role: Web developer and IT support (student roles)
+  org: University of Hail and local firms, Hail
+  dates: 2011 – 2013

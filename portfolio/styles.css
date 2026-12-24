@@ -63,7 +63,7 @@ img { display: block; max-width: 100%; }
 .kicker, .art-label, .fact-label, .venue { font-family: var(--mono); text-transform: uppercase; }
 .kicker { display: flex; align-items: center; gap: .7rem; color: #9e3828; font-size: .78rem; letter-spacing: .078em; line-height: 1.4; }
 .kicker-rule { width: 1.65rem; height: 2px; background: var(--accent); }
-h1 { margin: 1.18rem 0 1.15rem; font-size: clamp(4rem, 7.2vw, 6.85rem); line-height: .91; font-weight: 560; letter-spacing: -.066em; }
+h1 { margin: 1.18rem 0 1.15rem; font-size: clamp(4rem, 7.2vw, 6.1rem); line-height: .91; font-weight: 560; letter-spacing: -.066em; }
 .period { color: var(--accent); }
 .lead { font-size: clamp(1.13rem, 1.55vw, 1.42rem); line-height: 1.48; max-width: 29rem; color: #40453f; letter-spacing: -.027em; }
 .location { display: flex; align-items: center; gap: .38rem; margin-top: .89rem; color: var(--muted); font-family: var(--mono); font-size: .81rem; }
@@ -182,7 +182,8 @@ summary::-webkit-details-marker { display: none; }
 .site-footer { padding-block: 1.55rem; }
 .footer-line, .footer-links { display: flex; gap: 1.2rem; align-items: center; }
 .footer-line { justify-content: space-between; }
-.footer-links a { font-size: .92rem; }
+.footer-links a, .updated { font-size: .92rem; }
+.updated { color: var(--muted); }
 .site-footer .brand { font-size: 1rem; }
 .site-footer .brand-mark { height: 1.7rem; width: 1.7rem; }
 .credits { margin-top: .85rem; color: var(--muted); }

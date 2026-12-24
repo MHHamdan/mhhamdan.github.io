@@ -1,0 +1,52 @@
+# Who you are: used at the top of the short CV (/) and the full CV (/cv/).
+name: Mohammed Hamdan
+degree: Ph.D.
+headline: AI researcher
+tagline: Trustworthy AI, agentic systems and multimodal evaluation
+location: Montréal, QC, Canada
+
+# Optional. Add an address here to show it on both CV pages; leave it out and LinkedIn is the contact.
+# email: you@example.com
+
+# Two sentences for the home page.
+lead: >-
+  Postdoctoral researcher with a Ph.D. in Engineering (AI and computer vision). I work on reliable
+  model evaluation, autonomous LLM agents, multimodal understanding and uncertainty quantification.
+
+# The longer summary at the top of the full CV.
+summary: >-
+  Postdoctoral researcher with a Ph.D. in Engineering (AI and computer vision) and a research record
+  spanning reliable model evaluation, autonomous LLM agents, multimodal understanding and uncertainty
+  quantification. First author of [SAGE](https://doi.org/10.1109/TAI.2026.3731348) (IEEE Transactions
+  on Artificial Intelligence, 2026), a framework for deployment-oriented evaluation and governance of
+  LLM agents, and [CaliDoc](https://arxiv.org/abs/2612.17853) (WACV 2027, accepted for oral
+  presentation), a field-level framework for conformal risk control and annotation auditing. My
+  research combines rigorous experimental protocols with open-source software and scalable GPU
+  computing.
+
+interests:
+  - AI safety and trustworthy autonomous systems
+  - LLM and VLM evaluation
+  - Multi-agent learning and tool-using agents
+  - Uncertainty quantification, calibration and selective prediction
+  - Failure detection and robustness under distribution shift
+  - Evidence-grounded AI and reproducible evaluation
+
+links:
+  - {label: Google Scholar, icon: scholar, url: "https://scholar.google.com/citations?user=gx_Dn_kAAAAJ"}
+  - {label: GitHub, icon: github, url: "https://github.com/MHHamdan"}
+  - {label: LinkedIn, icon: linkedin, url: "https://www.linkedin.com/in/mohammed-hamdan-b4545316a/"}
+  - {label: Hugging Face, icon: link, url: "https://huggingface.co/MHamdan"}
+  - {label: Kaggle, icon: link, url: "https://www.kaggle.com/mohammedhamdan"}
+  - {label: ORCID, icon: link, url: "https://orcid.org/0000-0002-2711-2403"}
+
+posts_url: https://www.linkedin.com/in/mohammed-hamdan-b4545316a/recent-activity/all/
+
+mentoring: >-
+  Technical supervisor of a four-month research internship (2026). Mentor to graduate researchers on
+  experimental protocols and reproducibility.
+
+languages:
+  - {name: Arabic, level: native}
+  - {name: English, level: professional}
+  - {name: French, level: B1}

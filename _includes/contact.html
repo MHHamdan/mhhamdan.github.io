@@ -1,0 +1,8 @@
+<ul class="contact" aria-label="Profiles and contact">
+          <li class="print-inline">{{ include.me.location }}</li>
+          {%- if include.me.email %}
+          <li><a href="mailto:{{ include.me.email }}"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>Email<span class="print-url">{{ include.me.email }}</span></a></li>
+          {%- endif %}{% for l in include.me.links %}
+          <li><a href="{{ l.url }}"><svg class="icon" aria-hidden="true"><use href="#i-{{ l.icon }}"/></svg>{{ l.label }}<span class="print-url">{{ l.url | remove: "https://" | remove: "www." }}</span></a></li>
+          {%- endfor %}
+        </ul>

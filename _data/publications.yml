@@ -1,0 +1,131 @@
+# Papers, newest first. This one list feeds the home page, the full CV and the portfolio page.
+#
+#   authors     plain text; your own name is set in bold automatically
+#   venue       short name, as shown on the home and portfolio pages
+#   venue_full  optional longer name for the full CV
+#   kind        journal, conference, workshop or preprint
+#   status      optional, for example "Accepted" or "Under review"
+#   pages       optional: page range or article number
+#   short_cv: true   also shows the paper on the home page
+
+- id: calidoc
+  title: "CaliDoc: Calibrated Field-Level Risk and Annotation Auditing for Document Information Extraction"
+  authors: Mohammed Hamdan, Mohamed Cheriet
+  venue: WACV 2027 · Evaluations and Datasets Track
+  venue_full: IEEE/CVF Winter Conference on Applications of Computer Vision (WACV 2027), Evaluations and Datasets Track
+  kind: conference
+  status: Accepted, oral presentation
+  year: 2027
+  url: https://arxiv.org/abs/2612.17853
+  code: https://github.com/MHHamdan/CaliDoc
+  short_cv: true
+
+- id: sage
+  title: "SAGE: A Stabilize-Assess-Govern-Enforce Framework for Deployment-Oriented Evaluation of LLM-Based Autonomous Agents"
+  authors: Mohammed Hamdan, Vincenzo Dentamaro, Giuseppe Pirlo, Mohamed Cheriet
+  venue: IEEE Transactions on Artificial Intelligence
+  kind: journal
+  year: 2026
+  url: https://doi.org/10.1109/TAI.2026.3731348
+  code: https://github.com/MHHamdan/SAGE
+  short_cv: true
+
+- id: marl-iotp
+  title: "MARL-IoTP: Heterogeneous Multi-Agent Learning for Perception-Aware Edge Orchestration"
+  authors: Mohammed Hamdan, Ahmed Bali, Fares Ghaleb, Mohamed Cheriet
+  venue: ICPRAI 2026
+  venue_full: International Conference on Pattern Recognition and Artificial Intelligence (ICPRAI 2026), Montréal
+  kind: conference
+  status: Oral presentation
+  year: 2026
+  url: https://doi.org/10.2139/ssrn.6517702
+  code: https://github.com/MHHamdan/MARL_for_IoT
+
+- id: curriculum-learning
+  title: "Architecture-Agnostic Curriculum Learning for Document Understanding: Empirical Evidence from Text-Only and Multimodal Paradigms"
+  authors: Mohammed Hamdan, Vincenzo Dentamaro, Giuseppe Pirlo, Mohamed Cheriet
+  venue: ICAART 2026
+  venue_full: International Conference on Agents and Artificial Intelligence (ICAART 2026), vol. 1, Marbella
+  kind: conference
+  year: 2026
+  pages: 694–703
+  url: https://doi.org/10.5220/0014655300004052
+  code: https://github.com/MHHamdan/Architecture-Agnostic-Document-Understanding
+  short_cv: true
+
+- id: adaptive-fusion
+  title: Adaptive Multi-Scale Feature Fusion for Paragraph-Level Handwritten Text Recognition via Spatial Attention
+  authors: Baha Edine Harrath, Mohammed Hamdan, Mohamed Cheriet
+  venue: WACV 2026 Workshops · VisionDocs
+  venue_full: IEEE/CVF WACV 2026 Workshops (VisionDocs)
+  kind: workshop
+  year: 2026
+  pages: 710–718
+  url: https://doi.org/10.1109/WACVW68408.2026.00080
+
+- id: hand
+  title: "HAND: Hierarchical Attention Network for Multi-Scale Handwritten Document Recognition and Layout Analysis"
+  authors: Mohammed Hamdan, Abderrahmane Rahiche, Mohamed Cheriet
+  venue: arXiv
+  venue_full: arXiv:2412.18981
+  kind: preprint
+  year: 2024
+  url: https://arxiv.org/abs/2412.18981
+  code: https://github.com/MHHamdan/HAND
+
+- id: htr-jand
+  title: "HTR-JAND: Handwritten Text Recognition with Joint Attention Network and Knowledge Distillation"
+  authors: Mohammed Hamdan, Abderrahmane Rahiche, Mohamed Cheriet
+  venue: arXiv
+  venue_full: arXiv:2412.18524
+  kind: preprint
+  year: 2024
+  url: https://arxiv.org/abs/2412.18524
+  code: https://github.com/MHHamdan/htrjand
+
+- id: word-spotting
+  title: Handwriting Word Spotting in the Space of Difference between Representations Using Vision Transformers
+  authors: Mohamed Mhiri, Mohammed Hamdan, Mohamed Cheriet
+  venue: Pattern Recognition Letters 174
+  kind: journal
+  year: 2023
+  pages: 39–45
+  url: https://doi.org/10.1016/j.patrec.2023.08.008
+
+- id: resnest-transformer
+  title: "ResneSt-Transformer: Joint Attention Segmentation-Free for End-to-End Handwriting Paragraph Recognition Model"
+  authors: Mohammed Hamdan, Mohamed Cheriet
+  venue: Array 19
+  kind: journal
+  year: 2023
+  pages: "100300"
+  url: https://doi.org/10.1016/j.array.2023.100300
+
+- id: refocus-attention
+  title: Refocus Attention Span Networks for Handwriting Line Recognition
+  authors: Mohammed Hamdan, Himanshu Chaudhary, Ahmed Bali, Mohamed Cheriet
+  venue: IJDAR 26(2)
+  venue_full: International Journal on Document Analysis and Recognition 26(2)
+  kind: journal
+  year: 2023
+  pages: 131–147
+  url: https://doi.org/10.1007/s10032-022-00422-7
+  short_cv: true
+
+- id: multi-speed-transformer
+  title: Multi-Speed Transformer Network for Neurodegenerative Disease Assessment and Activity Recognition
+  authors: Mohamed Cheriet, Vincenzo Dentamaro, Mohammed Hamdan, Donato Impedovo, Giuseppe Pirlo
+  venue: Computer Methods and Programs in Biomedicine 230
+  kind: journal
+  year: 2023
+  pages: "107344"
+  url: https://doi.org/10.1016/j.cmpb.2023.107344
+
+- id: pp-attachment
+  title: An Analysis of Prepositional-Phrase Attachment Disambiguation
+  authors: Mohammed H. Hamdan, Imtiaz H. Khan
+  venue: International Journal of Computational Linguistics Research 9(2)
+  kind: journal
+  year: 2018
+  pages: 60–80
+  url: https://doi.org/10.6025/jcl/2018/9/2/60-80

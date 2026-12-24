@@ -1,0 +1,5 @@
+{%- comment -%} Dates may be a day (2026-12-21), a month (2026-12) or a year (2026). {%- endcomment -%}
+{%- assign day = include.item.date | append: "" -%}
+{%- if day.size == 7 %}{% assign day = day | append: "-01" %}{% endif -%}
+{%- if day.size == 4 %}{% assign shown = day %}{% else %}{% assign shown = day | date: "%b %Y" %}{% endif -%}
+<li><time datetime="{{ include.item.date }}">{{ shown }}</time><span>{{ include.item.text | markdownify | remove: "<p>" | remove: "</p>" | strip }}</span></li>

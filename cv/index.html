@@ -1,0 +1,138 @@
+---
+layout: default
+title: "Mohammed Hamdan, Ph.D. | Full CV"
+description: "Full CV of Mohammed Hamdan: experience, education, publications, projects, awards, skills and certifications."
+css: /assets/cv.css
+---
+{%- comment -%}
+  The full CV. All text comes from the files in _data/: see README.md for how to update it.
+{%- endcomment -%}
+{% assign me = site.data.profile %}
+    <section class="cv-hero full shell" aria-labelledby="name">
+      <div>
+        <p class="kicker"><span class="kicker-rule" aria-hidden="true"></span>Curriculum vitae</p>
+        <h1 id="name">{{ me.name }}, {{ me.degree }}</h1>
+        <p class="tagline">{{ me.headline }}. {{ me.tagline }}.</p>
+        <p class="location"><svg class="icon" aria-hidden="true"><use href="#i-location"/></svg>{{ me.location }}</p>
+        {% include contact.html me=me %}
+      </div>
+      <div class="cv-actions">
+        <button class="button primary requires-js" type="button" data-print><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>Save as PDF</button>
+        <a class="button secondary" href="/portfolio/"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg>Portfolio</a>
+      </div>
+      <nav class="contents" aria-label="Sections of this CV">
+        <a href="#profile">Profile</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#publications">Publications</a><a href="#projects">Projects</a><a href="#awards">Awards</a><a href="#skills">Skills</a><a href="#certifications">Certifications</a>
+      </nav>
+    </section>
+
+    <div class="cv-body full shell">
+      <section class="cv-section" id="profile" aria-labelledby="profile-title">
+        <header><h2 id="profile-title">Profile</h2></header>
+        <div class="prose">
+          {{ me.summary | markdownify }}
+          <h3>Research interests</h3>
+          <ul class="interests">{% for i in me.interests %}<li>{{ i }}</li>{% endfor %}</ul>
+        </div>
+      </section>
+
+      <section class="cv-section" id="experience" aria-labelledby="experience-title">
+        <header><h2 id="experience-title">Experience</h2></header>
+        <div>
+          {% for r in site.data.experience %}{% unless r.earlier %}
+          <article class="entry" id="{{ r.id }}">
+            <p class="when">{{ r.dates }}</p>
+            <div>
+              <h3>{{ r.role }}</h3>
+              <p class="org">{{ r.org }}{% if r.place %}, {{ r.place }}{% endif %}</p>
+              {% if r.highlights %}<ul>{% for h in r.highlights %}<li>{{ h | markdownify | remove: "<p>" | remove: "</p>" | strip }}</li>{% endfor %}</ul>{% endif %}
+            </div>
+          </article>
+          {% endunless %}{% endfor %}
+          {% assign earlier = site.data.experience | where: "earlier", true %}{% if earlier.size > 0 %}
+          <h3 class="sub">Earlier roles</h3>
+          {% for r in earlier %}
+          <article class="entry line" id="{{ r.id }}">
+            <p class="when">{{ r.dates }}</p>
+            <p><strong>{{ r.role }}</strong>, {{ r.org }}</p>
+          </article>
+          {% endfor %}{% endif %}
+          {% if me.mentoring %}
+          <h3 class="sub">Mentoring</h3>
+          <p class="note">{{ me.mentoring }}</p>
+          {% endif %}
+        </div>
+      </section>
+
+      <section class="cv-section" id="education" aria-labelledby="education-title">
+        <header><h2 id="education-title">Education</h2></header>
+        <div>
+          {% for e in site.data.education %}
+          <article class="entry">
+            <p class="when">{{ e.dates }}</p>
+            <div>
+              <h3>{{ e.degree }}</h3>
+              <p class="org">{{ e.school }}</p>
+              {% if e.notes %}<ul class="plain">{% for n in e.notes %}<li>{{ n | markdownify | remove: "<p>" | remove: "</p>" | strip }}</li>{% endfor %}</ul>{% endif %}
+            </div>
+          </article>
+          {% endfor %}
+        </div>
+      </section>
+
+      <section class="cv-section" id="publications" aria-labelledby="publications-title">
+        <header><h2 id="publications-title">Publications</h2>{% assign scholar = me.links | where: "icon", "scholar" | first %}{% if scholar %}<a class="section-link" href="{{ scholar.url }}"><svg class="icon" aria-hidden="true"><use href="#i-scholar"/></svg>{{ scholar.label }}</a>{% endif %}</header>
+        <div>
+          {% assign kinds = "journal,conference,workshop,preprint,other" | split: "," %}{% assign names = "Journal articles,Conference papers,Workshop papers,Preprints,Other publications" | split: "," %}
+          {%- comment -%} "other" collects any kind that is not in the list, so a typo cannot hide a paper. {%- endcomment -%}
+          {% assign others = "" | split: "" %}{% for p in site.data.publications %}{% unless kinds contains p.kind %}{% assign others = others | push: p %}{% endunless %}{% endfor %}
+          {% for kind in kinds %}{% assign papers = site.data.publications | where: "kind", kind %}{% if kind == "other" %}{% assign papers = papers | concat: others %}{% endif %}{% if papers.size > 0 %}
+          <h3 class="sub">{{ names[forloop.index0] }}</h3>
+          {% assign years = papers | group_by: "year" | sort: "name" | reverse %}{% for y in years %}{% for p in y.items %}
+          <article class="entry paper" id="pub-{{ p.id }}">
+            <p class="when">{{ p.year }}</p>
+            <div>
+              <h4>{% include linked.html url=p.url text=p.title %}</h4>
+              <p class="org">{% include authors.html names=p.authors %}</p>
+              <p class="what">{% assign venue = p.venue_full | default: p.venue %}{{ venue }}{% if p.pages %}, <span class="nowrap">{{ p.pages }}</span>{% endif %}{% if p.status %}{% if venue %}. {% endif %}{{ p.status }}{% endif %}</p>
+              {% if p.url or p.code %}<p class="refs">{% if p.url %}<a href="{{ p.url }}">{{ p.url | remove: "https://" }}</a>{% endif %}{% if p.code %}<a href="{{ p.code }}">Code</a>{% endif %}</p>{% endif %}
+            </div>
+          </article>
+          {% endfor %}{% endfor %}{% endif %}{% endfor %}
+        </div>
+      </section>
+
+      <section class="cv-section" id="projects" aria-labelledby="projects-title">
+        <header><h2 id="projects-title">Projects</h2><a class="section-link" href="/portfolio/#projects">Full portfolio</a></header>
+        <div>
+          {% for p in site.data.projects %}
+          <article class="entry line project" id="project-{{ p.id }}">
+            <h3><a href="/portfolio/#{{ p.id }}">{{ p.name }}</a></h3>
+            <p>{{ p.summary | default: p.description | markdownify | remove: "<p>" | remove: "</p>" | strip }}{% if p.team %} <span class="team-note">{{ p.tag }}</span>{% endif %}</p>
+          </article>
+          {% endfor %}
+        </div>
+      </section>
+
+      <section class="cv-section" id="awards" aria-labelledby="awards-title">
+        <header><h2 id="awards-title">Awards</h2></header>
+        <div>
+          {% for a in site.data.awards %}
+          <article class="entry line"><p class="when">{{ a.year }}</p><p><strong>{{ a.name }}</strong>, {{ a.by }}</p></article>
+          {% endfor %}
+        </div>
+      </section>
+
+      <section class="cv-section" id="skills" aria-labelledby="skills-title">
+        <header><h2 id="skills-title">Skills</h2></header>
+        {% include skills.html %}
+      </section>
+
+      <section class="cv-section" id="certifications" aria-labelledby="certifications-title">
+        <header><h2 id="certifications-title">Certifications and training</h2></header>
+        <div>
+          {% for c in site.data.certifications %}
+          <article class="entry line"><p class="when">{{ c.year }}</p><p><strong>{{ c.name }}</strong>, {{ c.by }}</p></article>
+          {% endfor %}
+        </div>
+      </section>
+    </div>
