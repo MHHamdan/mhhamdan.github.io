@@ -40,6 +40,9 @@ links:
   - {label: Kaggle, icon: link, url: "https://www.kaggle.com/mohammedhamdan"}
   - {label: ORCID, icon: link, url: "https://orcid.org/0000-0002-2711-2403"}
 
+# Optional line above the publications on the full CV. Update it now and then, or delete it.
+citations: 113 citations and an h-index of 6 on Google Scholar (December 2026).
+
 posts_url: https://www.linkedin.com/in/mohammed-hamdan-b4545316a/recent-activity/all/
 
 mentoring: >-

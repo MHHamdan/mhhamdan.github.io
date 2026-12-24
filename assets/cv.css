@@ -1,5 +1,5 @@
 /* The CV pages: / (short) and /cv/ (full).
-   Fonts, colours, header, footer and buttons come from /portfolio/styles.css. */
+   Fonts, colours, header, footer and buttons come from /assets/site.css. */
 
 .print-only, .print-inline, .print-url { display: none; }
 button.requires-js { display: none; }

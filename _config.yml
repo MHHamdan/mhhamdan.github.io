@@ -3,4 +3,5 @@ title: Mohammed Hamdan
 url: https://mhhamdan.github.io
 baseurl: ""
 timezone: America/Toronto
+plugins: [jekyll-redirect-from]
 exclude: [README.md, Gemfile, Gemfile.lock, vendor]

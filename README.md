@@ -6,9 +6,13 @@ Source of <https://mhhamdan.github.io>. GitHub Pages rebuilds it with Jekyll on 
 | --- | --- |
 | [`/`](https://mhhamdan.github.io/) | Short CV, with the latest updates |
 | [`/cv/`](https://mhhamdan.github.io/cv/) | Full CV |
-| [`/portfolio/`](https://mhhamdan.github.io/portfolio/) | Projects and publications in detail |
+| [`/projects/`](https://mhhamdan.github.io/projects/) | Portfolio: projects and publications in detail |
 
 All three pages read the same files in `_data/`, so each fact is written once.
+
+Avoid creating repositories named `cv`, `projects` or `assets` with Pages switched on: GitHub serves such a
+repository in place of the folder here. That is why the portfolio is not at `/portfolio/`, an address
+that the older `portfolio` repository holds.
 
 ## Update the site
 
@@ -25,7 +29,7 @@ Open the file, edit it in the browser and commit to `main`. The change is live a
 | Skills | [`skills.yml`](https://github.com/MHHamdan/mhhamdan.github.io/edit/main/_data/skills.yml) |
 | Awards | [`awards.yml`](https://github.com/MHHamdan/mhhamdan.github.io/edit/main/_data/awards.yml) |
 | Certifications | [`certifications.yml`](https://github.com/MHHamdan/mhhamdan.github.io/edit/main/_data/certifications.yml) |
-| Introduction and "About me" on the portfolio | [`portfolio/index.html`](https://github.com/MHHamdan/mhhamdan.github.io/edit/main/portfolio/index.html) |
+| Introduction and "About me" on the portfolio | [`projects/index.html`](https://github.com/MHHamdan/mhhamdan.github.io/edit/main/projects/index.html) |
 
 Everything appears on the full CV. Add `short_cv: true` to a role, paper or project to show it on the
 short CV as well.

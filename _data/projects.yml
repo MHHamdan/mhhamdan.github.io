@@ -256,14 +256,17 @@
     deployed spine reader, the book-cover model and the final recommender.
 
 - id: kaggle
-  name: Kaggle notebooks
+  name: Kaggle
   url: https://www.kaggle.com/mohammedhamdan
-  tag: Competitions
+  tag: Competitions and notebooks
   summary: >-
-    Feedback Prize – English Language Learning (2022) and GPT-OSS-20B red-teaming (2025).
+    5th of 50 teams in the OpenCV PyTorch course segmentation challenge and 890th of 7,573 in 30 Days
+    of ML. Notebooks for Feedback Prize – English Language Learning (2022) and GPT-OSS-20B red-teaming
+    (2025).
   description: >-
     [Feedback Prize – English Language
     Learning](https://github.com/MHHamdan/Kaggle-Competition-Feedback-Prize---English-Language-Learning)
     (2022): a DeBERTa scoring pipeline adapted from a credited public notebook. [GPT-OSS-20B
     red-teaming](https://github.com/MHHamdan/Kaggle) (2025): my findings and the tools I used to
-    reproduce them.
+    reproduce them. Best results: 5th of 50 teams in the OpenCV PyTorch course segmentation challenge,
+    and 890th of 7,573 in 30 Days of ML.

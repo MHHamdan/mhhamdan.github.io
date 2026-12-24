@@ -18,7 +18,7 @@ css: /assets/cv.css
       </div>
       <div class="cv-actions">
         <button class="button primary requires-js" type="button" data-print><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>Save as PDF</button>
-        <a class="button secondary" href="/portfolio/"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg>Portfolio</a>
+        <a class="button secondary" href="/projects/"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg>Portfolio</a>
       </div>
       <nav class="contents" aria-label="Sections of this CV">
         <a href="#profile">Profile</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#publications">Publications</a><a href="#projects">Projects</a><a href="#awards">Awards</a><a href="#skills">Skills</a><a href="#certifications">Certifications</a>
@@ -82,6 +82,7 @@ css: /assets/cv.css
       <section class="cv-section" id="publications" aria-labelledby="publications-title">
         <header><h2 id="publications-title">Publications</h2>{% assign scholar = me.links | where: "icon", "scholar" | first %}{% if scholar %}<a class="section-link" href="{{ scholar.url }}"><svg class="icon" aria-hidden="true"><use href="#i-scholar"/></svg>{{ scholar.label }}</a>{% endif %}</header>
         <div>
+          {% if me.citations %}<p class="note">{{ me.citations }}</p>{% endif %}
           {% assign kinds = "journal,conference,workshop,preprint,other" | split: "," %}{% assign names = "Journal articles,Conference papers,Workshop papers,Preprints,Other publications" | split: "," %}
           {%- comment -%} "other" collects any kind that is not in the list, so a typo cannot hide a paper. {%- endcomment -%}
           {% assign others = "" | split: "" %}{% for p in site.data.publications %}{% unless kinds contains p.kind %}{% assign others = others | push: p %}{% endunless %}{% endfor %}
@@ -102,11 +103,11 @@ css: /assets/cv.css
       </section>
 
       <section class="cv-section" id="projects" aria-labelledby="projects-title">
-        <header><h2 id="projects-title">Projects</h2><a class="section-link" href="/portfolio/#projects">Full portfolio</a></header>
+        <header><h2 id="projects-title">Projects</h2><a class="section-link" href="/projects/#projects">Full portfolio</a></header>
         <div>
           {% for p in site.data.projects %}
           <article class="entry line project" id="project-{{ p.id }}">
-            <h3><a href="/portfolio/#{{ p.id }}">{{ p.name }}</a></h3>
+            <h3><a href="/projects/#{{ p.id }}">{{ p.name }}</a></h3>
             <p>{{ p.summary | default: p.description | markdownify | remove: "<p>" | remove: "</p>" | strip }}{% if p.team %} <span class="team-note">{{ p.tag }}</span>{% endif %}</p>
           </article>
           {% endfor %}

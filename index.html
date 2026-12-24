@@ -20,7 +20,7 @@ css: /assets/cv.css
         <p class="location"><svg class="icon" aria-hidden="true"><use href="#i-location"/></svg>{{ me.location }}</p>
         <div class="cv-actions">
           <a class="button primary" href="/cv/"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>Full CV</a>
-          <a class="button secondary" href="/portfolio/"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg>Portfolio</a>
+          <a class="button secondary" href="/projects/"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg>Portfolio</a>
           <button class="button secondary requires-js" type="button" data-print>Save as PDF</button>
         </div>
         {% include contact.html me=me %}
@@ -70,10 +70,10 @@ css: /assets/cv.css
       </section>
 
       <section class="cv-section" aria-labelledby="projects-title">
-        <header><h2 id="projects-title">Selected projects</h2><a class="section-link" href="/portfolio/#projects">Full portfolio</a></header>
+        <header><h2 id="projects-title">Selected projects</h2><a class="section-link" href="/projects/#projects">Full portfolio</a></header>
         <div class="tiles">
           {% assign projects = site.data.projects | where: "short_cv", true %}{% for p in projects %}
-          <article><h3><a href="/portfolio/#{{ p.id }}">{{ p.name }}</a></h3><p>{{ p.summary }}</p></article>
+          <article><h3><a href="/projects/#{{ p.id }}">{{ p.name }}</a></h3><p>{{ p.summary }}</p></article>
           {% endfor %}
         </div>
       </section>
@@ -95,5 +95,5 @@ css: /assets/cv.css
         {% include skills.html %}
       </section>
 
-      <p class="cv-end">This is the short version. The <a href="/cv/">full CV</a> has every role, publication, award and course, and the <a href="/portfolio/">portfolio</a> shows the projects in detail.</p>
+      <p class="cv-end">This is the short version. The <a href="/cv/">full CV</a> has every role, publication, award and course, and the <a href="/projects/">portfolio</a> shows the projects in detail.</p>
     </div>
