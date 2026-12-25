@@ -99,6 +99,7 @@ A course (`courses.yml`; courses with the same platform are shown together):
 - name: Course name
   platform: Udemy
   year: 2027
+  url: https://...           # link to the certificate, optional
 ```
 
 ### If a change does not appear

@@ -1,4 +1,5 @@
 # Single courses. The full CV groups them by platform; the order here is the order on the page.
+# url links to the certificate. A name can also hold links: "OCR [101](https://...) and [110](https://...)".
 - name: Event-Driven Agentic Document Workflows
   platform: DeepLearning.AI
 - name: Evaluating AI Agents
@@ -30,33 +31,96 @@
 - name: Building and Evaluating Advanced RAG
   platform: DeepLearning.AI
 
-- name: "OCR 101 to 240: Tesseract, EasyOCR, text detection, document alignment, handwriting recognition"
+- name: Intro to AI Agents and Agentic AI
+  platform: 365 Data Science
+  year: 2026
+- name: Machine Learning with Ridge and Lasso Regression
+  platform: 365 Data Science
+  year: 2026
+- name: SQL
+  platform: 365 Data Science
+  year: 2026
+- name: Mathematics
+  platform: 365 Data Science
+  year: 2026
+- name: Introduction to Data and Data Science
+  platform: 365 Data Science
+  year: 2026
+- name: Introduction to Jupyter
+  platform: 365 Data Science
+  year: 2026
+
+- name: AI Agents Course, Unit 1
+  platform: Hugging Face
+  year: 2025
+
+# The links open the 28 course certificates.
+- name: "Deep Learning [101](https://www.credential.net/fe04619e-eb94-48c3-9549-2470146c4d1e), [102](https://www.credential.net/03fbda7a-2cfd-4c54-94e5-b5a21a2479c1), [103](https://www.credential.net/35903281-dfb3-48df-b7de-255bc1fdff4b), [104](https://www.credential.net/06ca6b90-b6ab-4b0e-a896-0de02857fb3d), [105](https://www.credential.net/c214eb89-cda2-45db-9a56-909f372f7b96), [120](https://www.credential.net/c95df3e4-32da-437f-b343-d3e7aea4e06b), [125](https://www.credential.net/bb18fdd8-446e-4cbf-a89e-d0c960737fde) and [130](https://www.credential.net/5a1f3c38-7468-4f55-9503-189c358e177d): neural networks, optimization, CNNs, tf.data pipelines, hyperparameter tuning"
   platform: PyImageSearch University
-- name: "Deep Learning 101 to 301: CNNs, optimization, tf.data pipelines, hyperparameter tuning"
+  year: 2021
+- name: "Object Detection [101](https://www.credential.net/dc116c82-7faf-4555-be67-392d45a3b42c), [201](https://www.credential.net/b307b132-6754-40d4-a100-96bc046a4135) and [202](https://www.credential.net/7391eaa1-ba2d-4ef7-8805-ee64163e0482): from template matching to bounding box regression"
   platform: PyImageSearch University
-- name: "Object Detection 101 to 301: from template matching to YOLO"
+  year: 2021
+- name: "OCR [101](https://www.credential.net/a531bec2-44b7-47d7-af49-8f88371c975e) and [110](https://www.credential.net/dd0d2f51-ffc9-4c97-8341-0e666509e173)"
+  platform: PyImageSearch University
+  year: 2021
+- name: "OpenCV [101](https://www.credential.net/47aa255c-338e-4685-9a2e-48c0f8704bca), [102](https://www.credential.net/689a3835-5e83-4304-ba6d-7ef47bb711bf) and [104](https://www.credential.net/e78d4d4b-ebaf-49d8-9893-4987355efa42): basics, image processing, histograms"
+  platform: PyImageSearch University
+  year: 2021
+- name: "PyTorch [101](https://www.credential.net/f0497694-dede-46c3-ac5b-4bccd3134580) and [102](https://www.credential.net/8ea505e9-fa81-4f77-9580-06cd58ef95ef)"
+  platform: PyImageSearch University
+  year: 2021
+- name: "Face Applications [101](https://www.credential.net/e08f7e15-1149-4629-af64-47c746401a17) and [102](https://www.credential.net/9d531c16-0035-4875-8df5-d7d803d48a43), Face Recognition [101](https://www.credential.net/6c9d6150-edc7-4601-a18c-55638dc451ad)"
+  platform: PyImageSearch University
+  year: 2021
+- name: "[Siamese Networks 101](https://www.credential.net/2f0e076b-40aa-40c7-b70d-0c052125e39d), [Image Adversaries 101](https://www.credential.net/d776b9b6-945b-422a-9b5d-4038c1296b04) and [Autoencoders 101](https://www.credential.net/f71c487f-106d-4ca7-9239-813feeff070e)"
+  platform: PyImageSearch University
+  year: 2021
+- name: "[Augmented Reality 101](https://www.credential.net/dee22cd0-12ed-478f-9558-9cbec044c320) and [Autonomous Vehicle Fundamentals](https://www.credential.net/7b352c09-e56b-4c6e-bb93-9822ec38cc04)"
+  platform: PyImageSearch University
+  year: 2021
+- name: Attending to Channels Using Keras and TensorFlow
+  platform: PyImageSearch University
+  year: 2022
+  url: https://www.credential.net/cdd0a6c6-a650-4156-9582-4bfe08e499d8
+- name: Infrared Vision Basics
+  platform: PyImageSearch University
+  year: 2022
+  url: https://www.credential.net/931b2020-9290-4141-8e95-d028261950a9
+# Further courses there, from the CV.
+- name: "OCR 120 to 240: EasyOCR, text detection, document alignment, handwriting recognition"
+  platform: PyImageSearch University
+- name: "Object Detection 301: the YOLO family"
   platform: PyImageSearch University
 - name: "NLP 101 to 104: RNNs, neural machine translation, transformers"
   platform: PyImageSearch University
-- name: PyTorch 101 to 103 and Torch Hub 101
+- name: GANs 101 to 301, super resolution, spatial transformers
   platform: PyImageSearch University
-- name: GANs 101 to 301, autoencoders, super resolution
+- name: Deep Learning 106, 107 and 301
   platform: PyImageSearch University
-- name: Siamese networks, adversarial attacks, spatial transformers, channel attention
-  platform: PyImageSearch University
-- name: Face detection, landmarks and recognition
+- name: PyTorch 103 and Torch Hub 101
   platform: PyImageSearch University
 - name: Multi-task learning and camera–LiDAR fusion for autonomous vehicles
-  platform: PyImageSearch University
-- name: OpenCV basics, augmented reality, infrared vision
   platform: PyImageSearch University
 - name: Deep Learning for Computer Vision with Python (ImageNet Bundle)
   platform: PyImageSearch University
 
+- name: "JavaScript for Beginners: Learn by Doing Practical Exercises"
+  platform: Udemy
+  year: 2026
 - name: Generative AI, from GANs to CLIP, with Python and PyTorch
   platform: Udemy
   year: 2024
 - name: The Complete Web Developer Course 2.0
+  platform: Udemy
+  year: 2020
+- name: "Deep Learning A-Z: Hands-On Artificial Neural Networks"
+  platform: Udemy
+  year: 2020
+- name: "Machine Learning & Data Science Foundations Masterclass"
+  platform: Udemy
+  year: 2020
+- name: "Deep Learning: Basics to Advanced (CV/IP, Sequences, FuncAPI)"
   platform: Udemy
   year: 2020
 - name: PyTorch for Deep Learning with Python Bootcamp
@@ -72,6 +136,9 @@
   platform: Udemy
   year: 2019
 - name: "Deep Learning: Recurrent Neural Networks in Python"
+  platform: Udemy
+  year: 2019
+- name: "Deep Learning Prerequisites: The Numpy Stack in Python"
   platform: Udemy
   year: 2019
 - name: Unsupervised Deep Learning in Python
@@ -98,6 +165,13 @@
 - name: Python from Beginner to Intermediate
   platform: Udemy
   year: 2019
+- name: GraphQL
+  platform: Udemy
+  year: 2019
+
+- name: Architecture of ChatGPT (masterclass)
+  platform: Oeson Learning
+  year: 2024
 
 - name: "Natural Language Processing: Zero to NLP"
   platform: Jovian

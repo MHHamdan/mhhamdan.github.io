@@ -41,6 +41,7 @@ button.button { cursor: pointer; }
 .cv-section > header { align-self: start; }
 .cv-section h2 { font-size: clamp(1.42rem, 1.8vw, 1.72rem); font-weight: 590; line-height: 1.15; letter-spacing: -.045em; }
 .cv-section .section-link { margin-top: .35rem; font-size: .87rem; white-space: normal; }
+.section-note { margin-top: .5rem; font-size: .9rem; line-height: 1.45; color: var(--muted); }
 .entry { display: grid; grid-template-columns: 9.6rem minmax(0, 1fr); gap: .15rem 1.5rem; padding-block: .95rem; border-top: 1px solid #e3e6de; }
 .entry:first-child, .sub + .entry { padding-top: .1rem; border-top: 0; }
 .when { font: .82rem/1.7 var(--mono); color: #555d53; }
@@ -105,7 +106,9 @@ button.button { cursor: pointer; }
 @page { margin: 11mm 14mm; }
 @media print {
   :root { font-size: 8.8pt; background: #fff; }
-  .site-header, .site-footer, .skip, .updates, .contents, .cv-actions, .kicker, .cv-end, .section-link, .contact .icon, .location, .period, .cv-hero h1 br { display: none !important; }
+  /* The full CV has no page limit, so its type can be larger. */
+  :root:has(.cv-body.full) { font-size: 9.6pt; }
+  .site-header, .site-footer, .skip, .updates, .contents, .cv-actions, .kicker, .cv-end, .section-link, .section-note, .contact .icon, .location, .period, .cv-hero h1 br { display: none !important; }
   .print-only { display: block; }
   .print-inline, .print-url { display: inline; }
   .shell { width: 100%; }
@@ -142,11 +145,12 @@ button.button { cursor: pointer; }
   .entry.project h3::after { content: ": "; }
   /* Courses run on in one paragraph per platform; so do the certificates of the short CV. */
   .entry.platform { display: block; break-inside: auto; }
+  .entry.platform, .entry ul.courses, .certificates { font-size: .97rem; line-height: 1.38; }
   .platform .when { font-size: .97rem; font-weight: 610; line-height: 1.38; letter-spacing: -.015em; color: var(--ink); }
   .platform .when::after { content: ": "; }
   .platform .when, .entry ul.courses, .courses li, .certificates .entry, .certificates .entry > p { display: inline; }
   .certificates .when { display: none !important; }
-  .courses li + li::before, .certificates .entry + .entry::before { content: " · "; }
+  .courses li:not(:last-child)::after, .certificates .entry:not(:last-child)::after { content: "\a0· "; }
   .certificates strong { font-weight: 400; }
   /* The full list of certificates takes two columns. */
   .certificate-list { columns: 2; column-gap: 1.6rem; }

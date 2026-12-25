@@ -1,5 +1,6 @@
 # Certificates and programs, newest first. Single courses go in courses.yml.
-# Optional: url links to the certificate, platform names the site that hosts it.
+# Optional: url links to the certificate, platform names the site that hosts it,
+# taught_by names the instructors.
 # short_cv: true also shows the entry on the short CV ("short" is its name there).
 - name: "AI Agent Engineering: From ReAct, Agentic RAG to Multi-Agent Orchestration"
   short: AI Agent Engineering
@@ -7,6 +8,10 @@
   year: 2025
   url: https://maven.com/wrap-up/a7f3d024
   short_cv: true
+
+- name: Agentic AI Certification Training Course
+  by: Edureka
+  year: 2025
 
 - name: Natural Language Processing on Google Cloud
   short: Natural Language Processing
@@ -22,8 +27,9 @@
   by: Google Cloud
   year: 2025
 
-- name: Mastering Generative AI and LLMs
-  by: 8-week program
+- name: "LLM Engineering: Master AI, Large Language Models & Agents"
+  by: Udemy
+  taught_by: Ed Donner
   year: 2024
 
 - name: Natural Language Processing Specialization
@@ -39,8 +45,15 @@
   year: 2023
   url: https://www.coursera.org/account/accomplishments/verify/GRRM42H6QATJ
 
+- name: Machine Learning Engineering for Production (MLOps) Specialization
+  short: MLOps Specialization
+  by: DeepLearning.AI
+  platform: Coursera
+  year: 2022
+  short_cv: true
+
 - name: Full Stack Deep Learning
-  by: UC Berkeley
+  taught_by: Charles Frye, Josh Tobin and Sergey Karayev
   year: 2022
   short_cv: true
 
@@ -49,8 +62,13 @@
   year: 2021
   url: https://success.simplilearn.com/833b3d14-a453-4a0c-824b-29695f6d6de4
 
-- name: Advanced Certification Program in AI/ML
-  by: IIIT Hyderabad
+- name: Deep Learning Professional
+  by: PyImageSearch
+  year: 2021
+  url: https://www.credential.net/813e8747-34e1-4177-be69-71fbc9bf1a73
+
+- name: Advanced Certification in Artificial Intelligence and Machine Learning
+  by: IIIT Hyderabad with TalentSprint
   year: 2021
 
 - name: "Deep Learning with PyTorch: Zero to GANs"
@@ -70,11 +88,7 @@
   by: Edureka
   year: 2020
 
-- name: MLOps Specialization
-  by: DeepLearning.AI
-  platform: Coursera
-  short_cv: true
-
 - name: Machine Learning
   by: Stanford University
   platform: Coursera
+  year: 2020

@@ -129,17 +129,17 @@ css: /assets/cv.css
       </section>
 
       <section class="cv-section" id="certifications" aria-labelledby="certifications-title">
-        <header><h2 id="certifications-title">Certifications and courses</h2></header>
+        <header><h2 id="certifications-title">Certifications and courses</h2><p class="section-note">Linked names and numbers open the certificate.</p></header>
         <div>
           <h3 class="sub">Certificates and programs</h3>
           <div class="certificate-list">
           {% for c in site.data.certifications %}
-          <article class="entry line certificate"><p class="when">{{ c.year }}</p><p><strong>{% include linked.html url=c.url text=c.name %}</strong>{% if c.by %}, {{ c.by }}{% endif %}{% if c.platform %}, {{ c.platform }}{% endif %}</p></article>
+          <article class="entry line certificate"><p class="when">{{ c.year }}</p><p><strong>{% include linked.html url=c.url text=c.name %}</strong>{% if c.by %}, {{ c.by }}{% endif %}{% if c.platform %}, {{ c.platform }}{% endif %}{% if c.taught_by %}, taught by {{ c.taught_by }}{% endif %}</p></article>
           {% endfor %}
           </div>
           <h3 class="sub">Courses</h3>
           {% assign platforms = site.data.courses | group_by: "platform" %}{% for p in platforms %}
-          <article class="entry line platform"><p class="when">{{ p.name }}</p><ul class="plain courses">{% for c in p.items %}<li>{% include linked.html url=c.url text=c.name %}{% if c.year %}&nbsp;({{ c.year }}){% endif %}</li>{% endfor %}</ul></article>
+          <article class="entry line platform"><p class="when">{{ p.name }}</p><ul class="plain courses">{% for c in p.items %}<li>{% assign name = c.name | markdownify | remove: "<p>" | remove: "</p>" | strip %}{% include linked.html url=c.url text=name %}{% if c.year %}&nbsp;({{ c.year }}){% endif %}</li>{% endfor %}</ul></article>
           {% endfor %}
         </div>
       </section>
