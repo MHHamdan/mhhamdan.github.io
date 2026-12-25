@@ -95,5 +95,14 @@ css: /assets/cv.css
         {% include skills.html %}
       </section>
 
+      <section class="cv-section" aria-labelledby="certifications-title">
+        <header><h2 id="certifications-title">Certifications</h2><a class="section-link" href="/cv/#certifications">All certificates and courses</a></header>
+        <div class="certificates">
+          {% assign certificates = site.data.certifications | where: "short_cv", true %}{% for c in certificates %}
+          <article class="entry line certificate"><p class="when">{{ c.year }}</p><p><strong>{% assign name = c.short | default: c.name %}{% include linked.html url=c.url text=name %}</strong>{% if c.by %}, {{ c.by }}{% endif %}{% if c.year %}<span class="print-inline"> ({{ c.year }})</span>{% endif %}</p></article>
+          {% endfor %}
+        </div>
+      </section>
+
       <p class="cv-end">This is the short version. The <a href="/cv/">full CV</a> has every role, publication, award and course, and the <a href="/projects/">portfolio</a> shows the projects in detail.</p>
     </div>

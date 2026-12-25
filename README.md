@@ -28,11 +28,12 @@ Open the file, edit it in the browser and commit to `main`. The change is live a
 | Degrees | [`education.yml`](https://github.com/MHHamdan/mhhamdan.github.io/edit/main/_data/education.yml) |
 | Skills | [`skills.yml`](https://github.com/MHHamdan/mhhamdan.github.io/edit/main/_data/skills.yml) |
 | Awards | [`awards.yml`](https://github.com/MHHamdan/mhhamdan.github.io/edit/main/_data/awards.yml) |
-| Certifications | [`certifications.yml`](https://github.com/MHHamdan/mhhamdan.github.io/edit/main/_data/certifications.yml) |
+| Certificates and programs | [`certifications.yml`](https://github.com/MHHamdan/mhhamdan.github.io/edit/main/_data/certifications.yml) |
+| Courses | [`courses.yml`](https://github.com/MHHamdan/mhhamdan.github.io/edit/main/_data/courses.yml) |
 | Introduction and "About me" on the portfolio | [`projects/index.html`](https://github.com/MHHamdan/mhhamdan.github.io/edit/main/projects/index.html) |
 
-Everything appears on the full CV. Add `short_cv: true` to a role, paper or project to show it on the
-short CV as well.
+Everything appears on the full CV. Add `short_cv: true` to a role, paper, project or certificate to show
+it on the short CV as well.
 
 ### Copy and paste
 
@@ -79,6 +80,25 @@ A role (`experience.yml`, at the top):
   summary: One line for the short CV.
   highlights:
     - What you did, one point per line.
+```
+
+A certificate (`certifications.yml`, at the top):
+
+```yaml
+- name: "Certificate name: with quotes if it contains a colon"
+  by: Issuer
+  platform: Coursera         # leave out if the issuer runs the site
+  year: 2027
+  url: https://...           # link to the certificate, optional
+  short_cv: true
+```
+
+A course (`courses.yml`; courses with the same platform are shown together):
+
+```yaml
+- name: Course name
+  platform: Udemy
+  year: 2027
 ```
 
 ### If a change does not appear

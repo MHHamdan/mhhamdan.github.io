@@ -1,14 +1,65 @@
-# Newest first.
-- {name: "AI Agent Engineering: From ReAct, Agentic RAG to Multi-Agent Orchestration", by: Maven, year: "2025"}
-- {name: Natural Language Processing on Google Cloud, by: Google Cloud, year: "2025"}
-- {name: Prompt Design in Vertex AI, by: Google Cloud, year: "2025"}
-- {name: Inspect Rich Documents with Gemini Multimodality and Multimodal RAG, by: Google Cloud, year: "2025"}
-- {name: Mastering Generative AI and LLMs, by: 8-week program, year: "2024"}
-- {name: "Generative AI, from GANs to CLIP, with Python and PyTorch", by: Udemy, year: "2024"}
-- {name: Full Stack Deep Learning, by: UC Berkeley, year: "2022"}
-- {name: PyImageSearch Gurus, by: PyImageSearch, year: "2022"}
-- {name: Advanced Certification Program in AI/ML, by: IIIT Hyderabad, year: "2021"}
-- {name: Artificial Intelligence Engineer, by: Simplilearn and IBM, year: "2021"}
-- {name: Deep Learning with PyTorch, by: OpenCV, year: "2021"}
-- {name: Deep Learning Specialization, by: "DeepLearning.AI, Coursera"}
-- {name: MLOps Specialization, by: "DeepLearning.AI, Coursera"}
+# Certificates and programs, newest first. Single courses go in courses.yml.
+# Optional: url links to the certificate, platform names the site that hosts it.
+# short_cv: true also shows the entry on the short CV ("short" is its name there).
+- name: "AI Agent Engineering: From ReAct, Agentic RAG to Multi-Agent Orchestration"
+  short: AI Agent Engineering
+  by: Maven
+  year: 2025
+  short_cv: true
+
+- name: Natural Language Processing on Google Cloud
+  short: Natural Language Processing
+  by: Google Cloud
+  year: 2025
+  short_cv: true
+
+- name: Prompt Design in Vertex AI
+  by: Google Cloud
+  year: 2025
+
+- name: Inspect Rich Documents with Gemini Multimodality and Multimodal RAG
+  by: Google Cloud
+  year: 2025
+
+- name: Mastering Generative AI and LLMs
+  by: 8-week program
+  year: 2024
+
+- name: Full Stack Deep Learning
+  by: UC Berkeley
+  year: 2022
+  short_cv: true
+
+- name: Artificial Intelligence Engineer
+  by: Simplilearn and IBM
+  year: 2021
+
+- name: Advanced Certification Program in AI/ML
+  by: IIIT Hyderabad
+  year: 2021
+
+- name: PyImageSearch Gurus
+  by: PyImageSearch
+  year: 2021
+
+- name: Deep Learning with PyTorch
+  by: OpenCV
+  year: 2021
+
+- name: Python for Data Science Professional (grade A)
+  by: Edureka
+  year: 2020
+
+- name: Deep Learning Specialization
+  by: DeepLearning.AI
+  platform: Coursera
+  short_cv: true
+
+- name: MLOps Specialization
+  by: DeepLearning.AI
+  platform: Coursera
+  short_cv: true
+
+- name: Machine Learning
+  by: Stanford University
+  platform: Coursera

@@ -59,6 +59,8 @@ button.button { cursor: pointer; }
 .sub + .entry.line, .entry.line:first-child { padding-top: .1rem; }
 .entry.line > p:last-child, .note { font-size: .98rem; line-height: 1.55; color: #40453f; }
 .entry.line strong { font-weight: 600; color: var(--ink); }
+.entry ul.courses { columns: 2; column-gap: 2.2rem; margin-top: 0; font-size: .97rem; line-height: 1.5; }
+.courses li { break-inside: avoid; }
 .refs { display: flex; flex-wrap: wrap; gap: .1rem 1.1rem; margin-top: .22rem; font: .8rem/1.65 var(--mono); color: #626860; overflow-wrap: anywhere; }
 .refs a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: .2em; }
 .team-note { display: block; font: .76rem/1.6 var(--mono); color: #7f2f20; }
@@ -94,6 +96,7 @@ button.button { cursor: pointer; }
 @media (max-width: 520px) {
   .entry, .skills div { grid-template-columns: 1fr; }
   .interests, .tiles { grid-template-columns: 1fr; }
+  .entry ul.courses { columns: 1; }
   .cv-actions { gap: .5rem; }
   .cv-actions .button { min-height: 2.75rem; padding: .6rem .85rem; font-size: .9rem; }
 }
@@ -127,12 +130,21 @@ button.button { cursor: pointer; }
   .when { font-family: inherit; font-size: .92rem; line-height: 1.48; white-space: nowrap; }
   .refs, .team-note { font-size: .8rem; line-height: 1.6; }
   .refs { margin-top: 0; }
+  /* The short CV has to fit on one page. */
+  .cv-body:not(.full) .cv-section { padding-block: .4rem; }
+  .cv-body:not(.full) .entry { padding-block: .15rem; }
   /* One line for role and employer, one for authors and venue. */
   .cv-body:not(.full) .role h3, .cv-body:not(.full) .role .org, .cv-body:not(.full) .paper .org, .cv-body:not(.full) .paper .what { display: inline; }
   .cv-body:not(.full) .role .org::before, .cv-body:not(.full) .paper .what::before { content: " · "; }
   .entry.project { display: block; }
   .entry.project h3, .entry.project > p, .team-note { display: inline; }
   .entry.project h3::after { content: ": "; }
+  /* Courses run on in one paragraph per platform; so do the certificates of the short CV. */
+  .entry ul.courses { columns: 1; margin-top: 0; font-size: .97rem; line-height: 1.38; }
+  .courses li, .certificates .entry, .certificates .entry > p { display: inline; }
+  .certificates .when { display: none !important; }
+  .courses li + li::before, .certificates .entry + .entry::before { content: " · "; }
+  .certificates strong { font-weight: 400; }
   .sub { margin: .7rem 0 .2rem; font-size: .74rem; }
   .prose p { max-width: none; font-size: 1rem; line-height: 1.42; letter-spacing: -.005em; }
   .prose h3 { margin: .6rem 0 .15rem; font-size: 1rem; }

@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Mohammed Hamdan, Ph.D. | Full CV"
-description: "Full CV of Mohammed Hamdan: experience, education, publications, projects, awards, skills and certifications."
+description: "Full CV of Mohammed Hamdan: experience, education, publications, projects, awards, skills, certifications and courses."
 css: /assets/cv.css
 ---
 {%- comment -%}
@@ -21,7 +21,7 @@ css: /assets/cv.css
         <a class="button secondary" href="/projects/"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg>Portfolio</a>
       </div>
       <nav class="contents" aria-label="Sections of this CV">
-        <a href="#profile">Profile</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#publications">Publications</a><a href="#projects">Projects</a><a href="#awards">Awards</a><a href="#skills">Skills</a><a href="#certifications">Certifications</a>
+        <a href="#profile">Profile</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#publications">Publications</a><a href="#projects">Projects</a><a href="#awards">Awards</a><a href="#skills">Skills</a><a href="#certifications">Certifications and courses</a>
       </nav>
     </section>
 
@@ -129,10 +129,15 @@ css: /assets/cv.css
       </section>
 
       <section class="cv-section" id="certifications" aria-labelledby="certifications-title">
-        <header><h2 id="certifications-title">Certifications and training</h2></header>
+        <header><h2 id="certifications-title">Certifications and courses</h2></header>
         <div>
+          <h3 class="sub">Certificates and programs</h3>
           {% for c in site.data.certifications %}
-          <article class="entry line"><p class="when">{{ c.year }}</p><p><strong>{{ c.name }}</strong>, {{ c.by }}</p></article>
+          <article class="entry line certificate"><p class="when">{{ c.year }}</p><p><strong>{% include linked.html url=c.url text=c.name %}</strong>{% if c.by %}, {{ c.by }}{% endif %}{% if c.platform %}, {{ c.platform }}{% endif %}</p></article>
+          {% endfor %}
+          <h3 class="sub">Courses</h3>
+          {% assign platforms = site.data.courses | group_by: "platform" %}{% for p in platforms %}
+          <article class="entry line"><p class="when">{{ p.name }}</p><ul class="plain courses">{% for c in p.items %}<li>{% include linked.html url=c.url text=c.name %}{% if c.year %}&nbsp;({{ c.year }}){% endif %}</li>{% endfor %}</ul></article>
           {% endfor %}
         </div>
       </section>

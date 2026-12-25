@@ -1,0 +1,78 @@
+# Single courses. The full CV groups them by platform; the order here is the order on the page.
+- name: "OCR 101 to 240: Tesseract, EasyOCR, text detection, document alignment, handwriting recognition"
+  platform: PyImageSearch University
+- name: "Deep Learning 101 to 301: CNNs, optimization, tf.data pipelines, hyperparameter tuning"
+  platform: PyImageSearch University
+- name: "Object Detection 101 to 301: from template matching to YOLO"
+  platform: PyImageSearch University
+- name: "NLP 101 to 104: RNNs, neural machine translation, transformers"
+  platform: PyImageSearch University
+- name: PyTorch 101 to 103 and Torch Hub 101
+  platform: PyImageSearch University
+- name: GANs 101 to 301, autoencoders, super resolution
+  platform: PyImageSearch University
+- name: Siamese networks, adversarial attacks, spatial transformers, channel attention
+  platform: PyImageSearch University
+- name: Face detection, landmarks and recognition
+  platform: PyImageSearch University
+- name: Multi-task learning and camera–LiDAR fusion for autonomous vehicles
+  platform: PyImageSearch University
+- name: OpenCV basics, augmented reality, infrared vision
+  platform: PyImageSearch University
+- name: Deep Learning for Computer Vision with Python (ImageNet Bundle)
+  platform: PyImageSearch University
+
+- name: Generative AI, from GANs to CLIP, with Python and PyTorch
+  platform: Udemy
+  year: 2024
+- name: The Complete Web Developer Course 2.0
+  platform: Udemy
+  year: 2020
+- name: PyTorch for Deep Learning with Python Bootcamp
+  platform: Udemy
+  year: 2019
+- name: Deep Learning for Computer Vision with TensorFlow and Keras
+  platform: Udemy
+  year: 2019
+- name: "Deep Learning and Computer Vision A-Z: OpenCV, SSD & GANs"
+  platform: Udemy
+  year: 2019
+- name: Practical Deep Learning with PyTorch
+  platform: Udemy
+  year: 2019
+- name: "Deep Learning: Recurrent Neural Networks in Python"
+  platform: Udemy
+  year: 2019
+- name: Unsupervised Deep Learning in Python
+  platform: Udemy
+  year: 2019
+- name: "Deep Learning: Visual Exploration"
+  platform: Udemy
+  year: 2019
+- name: A Gentle Introduction to Deep Learning Using Keras
+  platform: Udemy
+  year: 2019
+- name: "Complete Machine Learning: Learn From Scratch"
+  platform: Udemy
+  year: 2019
+- name: Learning Machine Learning Algorithms, Software, Deep Learning
+  platform: Udemy
+  year: 2019
+- name: The Top 5 Machine Learning Libraries in Python
+  platform: Udemy
+  year: 2019
+- name: Matplotlib Complete Tutorial
+  platform: Udemy
+  year: 2019
+- name: Python from Beginner to Intermediate
+  platform: Udemy
+  year: 2019
+
+- name: "Deep Learning with PyTorch: Zero to GANs"
+  platform: Jovian
+- name: "Natural Language Processing: Zero to NLP"
+  platform: Jovian
+
+- name: Image Processing, COMP 6771
+  platform: Concordia University
+  year: 2018
