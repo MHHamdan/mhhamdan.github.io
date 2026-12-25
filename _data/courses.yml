@@ -1,4 +1,35 @@
 # Single courses. The full CV groups them by platform; the order here is the order on the page.
+- name: Event-Driven Agentic Document Workflows
+  platform: DeepLearning.AI
+- name: Evaluating AI Agents
+  platform: DeepLearning.AI
+- name: "Attention in Transformers: Concepts and Code in PyTorch"
+  platform: DeepLearning.AI
+- name: How Transformer LLMs Work
+  platform: DeepLearning.AI
+- name: Building toward Computer Use with Anthropic
+  platform: DeepLearning.AI
+- name: Reasoning with o1
+  platform: DeepLearning.AI
+- name: Prompt Engineering for Vision Models
+  platform: DeepLearning.AI
+- name: Getting Started with Mistral
+  platform: DeepLearning.AI
+- name: Efficiently Serving LLMs
+  platform: DeepLearning.AI
+- name: Preprocessing Unstructured Data for LLM Applications
+  platform: DeepLearning.AI
+- name: Quantization Fundamentals with Hugging Face
+  platform: DeepLearning.AI
+- name: Red Teaming LLM Applications
+  platform: DeepLearning.AI
+- name: JavaScript RAG Web Apps with LlamaIndex
+  platform: DeepLearning.AI
+- name: How Diffusion Models Work
+  platform: DeepLearning.AI
+- name: Building and Evaluating Advanced RAG
+  platform: DeepLearning.AI
+
 - name: "OCR 101 to 240: Tesseract, EasyOCR, text detection, document alignment, handwriting recognition"
   platform: PyImageSearch University
 - name: "Deep Learning 101 to 301: CNNs, optimization, tf.data pipelines, hyperparameter tuning"
@@ -68,8 +99,6 @@
   platform: Udemy
   year: 2019
 
-- name: "Deep Learning with PyTorch: Zero to GANs"
-  platform: Jovian
 - name: "Natural Language Processing: Zero to NLP"
   platform: Jovian
 

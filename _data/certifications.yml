@@ -5,6 +5,7 @@
   short: AI Agent Engineering
   by: Maven
   year: 2025
+  url: https://maven.com/wrap-up/a7f3d024
   short_cv: true
 
 - name: Natural Language Processing on Google Cloud
@@ -25,6 +26,19 @@
   by: 8-week program
   year: 2024
 
+- name: Natural Language Processing Specialization
+  short: NLP Specialization
+  by: DeepLearning.AI
+  platform: Coursera
+  year: 2023
+  url: https://www.coursera.org/account/accomplishments/specialization/MLARU7X6LV4A
+  short_cv: true
+
+- name: "Deep Learning with PyTorch: Image Segmentation"
+  by: Coursera guided project
+  year: 2023
+  url: https://www.coursera.org/account/accomplishments/verify/GRRM42H6QATJ
+
 - name: Full Stack Deep Learning
   by: UC Berkeley
   year: 2022
@@ -33,27 +47,28 @@
 - name: Artificial Intelligence Engineer
   by: Simplilearn and IBM
   year: 2021
+  url: https://success.simplilearn.com/833b3d14-a453-4a0c-824b-29695f6d6de4
 
 - name: Advanced Certification Program in AI/ML
   by: IIIT Hyderabad
+  year: 2021
+
+- name: "Deep Learning with PyTorch: Zero to GANs"
+  by: Jovian
+  year: 2021
+  url: https://jovian.com/certificate/MFQTIMJZGY
+
+- name: Deep Learning with PyTorch
+  by: OpenCV
   year: 2021
 
 - name: PyImageSearch Gurus
   by: PyImageSearch
   year: 2021
 
-- name: Deep Learning with PyTorch
-  by: OpenCV
-  year: 2021
-
 - name: Python for Data Science Professional (grade A)
   by: Edureka
   year: 2020
-
-- name: Deep Learning Specialization
-  by: DeepLearning.AI
-  platform: Coursera
-  short_cv: true
 
 - name: MLOps Specialization
   by: DeepLearning.AI

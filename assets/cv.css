@@ -122,13 +122,14 @@ button.button { cursor: pointer; }
   .cv-section > header { display: block; }
   .cv-section h2 { font-size: 1.08rem; }
   .entry { grid-template-columns: 6.1rem minmax(0, 1fr); gap: 0 .8rem; padding-block: .22rem; border-top: 0; }
-  .entry.line { padding-block: .16rem; }
+  .entry.line { padding-block: .12rem; }
   .entry h3, .entry h4, .tiles h3 { font-size: 1.04rem; line-height: 1.32; letter-spacing: -.015em; }
   .org, .what, .entry ul, .entry.line > p:last-child, .note, .skills dd, .skills dt, .tiles p, .interests { font-size: .97rem; line-height: 1.38; margin-top: 0; letter-spacing: 0; }
   .entry ul { margin-top: .2rem; }
   .entry li + li { margin-top: .1rem; }
   .when { font-family: inherit; font-size: .92rem; line-height: 1.48; white-space: nowrap; }
-  .refs, .team-note { font-size: .8rem; line-height: 1.6; }
+  .refs { font-size: .8rem; line-height: 1.6; }
+  .team-note { font: inherit; }
   .refs { margin-top: 0; }
   /* The short CV has to fit on one page. */
   .cv-body:not(.full) .cv-section { padding-block: .4rem; }
@@ -140,11 +141,16 @@ button.button { cursor: pointer; }
   .entry.project h3, .entry.project > p, .team-note { display: inline; }
   .entry.project h3::after { content: ": "; }
   /* Courses run on in one paragraph per platform; so do the certificates of the short CV. */
-  .entry ul.courses { columns: 1; margin-top: 0; font-size: .97rem; line-height: 1.38; }
-  .courses li, .certificates .entry, .certificates .entry > p { display: inline; }
+  .entry.platform { display: block; break-inside: auto; }
+  .platform .when { font-size: .97rem; font-weight: 610; line-height: 1.38; letter-spacing: -.015em; color: var(--ink); }
+  .platform .when::after { content: ": "; }
+  .platform .when, .entry ul.courses, .courses li, .certificates .entry, .certificates .entry > p { display: inline; }
   .certificates .when { display: none !important; }
   .courses li + li::before, .certificates .entry + .entry::before { content: " · "; }
   .certificates strong { font-weight: 400; }
+  /* The full list of certificates takes two columns. */
+  .certificate-list { columns: 2; column-gap: 1.6rem; }
+  .certificate-list .entry { grid-template-columns: 2.3rem minmax(0, 1fr); gap: 0 .4rem; padding-block: 0 .2rem; }
   .sub { margin: .7rem 0 .2rem; font-size: .74rem; }
   .prose p { max-width: none; font-size: 1rem; line-height: 1.42; letter-spacing: -.005em; }
   .prose h3 { margin: .6rem 0 .15rem; font-size: 1rem; }
