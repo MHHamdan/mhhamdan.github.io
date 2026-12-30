@@ -1,0 +1,3 @@
+{%- comment -%} What stands in the frame of the logo: the path in theme.yml, or your initials. {%- endcomment -%}
+{%- if site.data.theme.mark -%}<path d="{{ site.data.theme.mark | escape }}" fill="currentColor"/>
+{%- else -%}{%- assign words = site.data.profile.name | split: " " -%}<text x="16" y="20.4" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="currentColor">{{ words.first | slice: 0 | escape }}{% if words.size > 1 %}{{ words.last | slice: 0 | escape }}{% endif %}</text>{%- endif -%}

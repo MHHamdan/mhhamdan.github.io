@@ -1,0 +1,2 @@
+{%- comment -%} In the editor's preview, says which entry or field an element shows. Prints nothing on the site. {%- endcomment -%}
+{%- if include.of._ref %} data-ref="{{ include.of._ref }}"{% elsif include.field and site.preview %} data-ref="{{ include.field }}"{% endif -%}

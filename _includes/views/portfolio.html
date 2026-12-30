@@ -1,0 +1,100 @@
+{%- comment -%}
+  The portfolio (/projects/). Its own text comes from portfolio.yml; projects and papers come from their files.
+  The editor renders this same file for its preview.
+{%- endcomment -%}
+{%- assign me = site.data.profile %}{% assign page_text = site.data.portfolio %}{% assign figure = page_text.figure -%}
+{%- assign shown = site.data.projects | where_exp: "p", "p.portfolio != false" -%}
+{%- assign papers = site.data.publications | where_exp: "p", "p.portfolio != false" -%}
+{%- assign group_ids = page_text.groups | map: "id" %}{% assign more = "" | split: "" -%}
+{%- for p in shown %}{% unless group_ids contains p.section %}{% assign more = more | push: p %}{% endunless %}{% endfor %}
+    <section id="overview" class="hero{% unless figure.image %} alone{% endunless %} shell" aria-labelledby="intro-title">
+      <div class="hero-copy">
+        <p class="kicker"{% include ref.html field="portfolio/kicker" %}><span class="kicker-rule" aria-hidden="true"></span>{{ page_text.kicker | default: me.headline | escape }}</p>
+        <h1 id="intro-title"{% include ref.html field="profile/name" %}>{{ me.name | escape | replace: " ", "<br>" }}<span class="period">.</span></h1>
+        <p class="lead"{% include ref.html field="portfolio/lead" %}>{% assign words = page_text.lead | default: me.lead %}{% include md.html text=words %}</p>
+        {%- assign place = page_text.location | default: me.location %}{% if place %}
+        <p class="location"{% include ref.html field="portfolio/location" %}><svg class="icon" aria-hidden="true"><use href="#i-location"/></svg>{{ place | escape }}</p>
+        {%- endif %}
+        <div class="actions">
+          <a class="button primary" href="#projects"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg>Explore projects</a>
+          {%- if page_text.publications_link.url %}
+          <a class="button secondary" href="{{ page_text.publications_link.url | escape }}"><svg class="icon" aria-hidden="true"><use href="#i-{{ page_text.publications_link.icon | default: 'link' }}"/></svg>{{ page_text.publications_link.label | escape }}</a>
+          {%- endif %}
+        </div>
+      </div>
+      {%- if figure.image %}
+      <figure class="viewer" aria-labelledby="viewer-caption"{% include ref.html field="portfolio/figure" %}>
+        <div class="viewer-top"><span class="viewer-title"><svg class="icon" aria-hidden="true"><use href="#i-scan"/></svg>{{ figure.title | escape }}</span>
+          {%- if figure.marks.size > 0 %}
+          <div class="view-switch requires-js" role="group" aria-label="View of the picture">
+            <button type="button" data-view="scan" aria-pressed="false" aria-controls="scan-stage">Scan</button><button type="button" data-view="layout" aria-pressed="true" aria-controls="scan-stage">Layout</button>
+          </div>
+          {%- endif %}
+        </div>
+        <div class="scan-stage" id="scan-stage" data-mode="layout">
+          <span class="reg lt" aria-hidden="true"></span><span class="reg rt" aria-hidden="true"></span><span class="reg lb" aria-hidden="true"></span><span class="reg rb" aria-hidden="true"></span>
+          <div class="sheet-tilt">
+            <img src="{{ figure.image | relative_url }}" width="{{ figure.width }}" height="{{ figure.height }}" alt="{{ figure.alt | escape }}" fetchpriority="high">
+            {%- for m in figure.marks %}
+            <div class="annotation{% if m.label_below %} label-below{% endif %}" style="left:{{ m.left }}%;top:{{ m.top }}%;width:{{ m.width }}%;height:{{ m.height }}%" aria-hidden="true"><span>{{ m.label | escape }}</span></div>
+            {%- endfor %}
+          </div>
+        </div>
+        <figcaption id="viewer-caption"><span><b class="legend-key" aria-hidden="true"></b><span id="view-caption" data-layout="{{ figure.marked_caption | escape }}" data-scan="{{ figure.plain_caption | escape }}">{% if figure.marks.size > 0 %}{{ figure.marked_caption | escape }}{% else %}{{ figure.plain_caption | escape }}{% endif %}</span></span>{% if figure.source %}<a href="{{ figure.url | escape }}">{{ figure.source | escape }} <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a>{% endif %}</figcaption>
+      </figure>
+      {%- endif %}
+    </section>
+    <section class="projects band" id="projects" aria-labelledby="projects-title">
+      <div class="shell">
+        <div class="section-heading"><h2 id="projects-title">{{ page_text.projects_title | default: "Projects" | escape }}<span class="period">.</span></h2>{% if page_text.projects_link.url %}<a class="section-link" href="{{ page_text.projects_link.url | escape }}"><svg class="icon" aria-hidden="true"><use href="#i-{{ page_text.projects_link.icon | default: 'link' }}"/></svg>{{ page_text.projects_link.label | escape }}</a>{% endif %}</div>
+        {%- if page_text.projects_intro %}
+        <p class="section-intro"{% include ref.html field="portfolio/projects_intro" %}>{% include md.html text=page_text.projects_intro %}</p>
+        {%- endif %}
+        {%- for g in page_text.groups %}{% assign cards = shown | where: "section", g.id %}{% if cards.size > 0 %}{% if g.title %}
+
+        <h3 class="group-title" id="{{ g.id }}">{{ g.title | escape }}</h3>
+        {%- endif %}
+        <div class="projects-grid{% if g.columns == 2 %} two{% endif %}">
+          {%- for p in cards %}
+          {% include project-card.html project=p %}
+          {%- endfor %}
+        </div>
+        {%- endif %}{% endfor %}
+        {%- if more.size > 0 %}
+
+        <details class="more-projects" id="more-projects"{% if more.size == shown.size %} open{% endif %}><summary>{{ page_text.more_title | default: "More projects" | escape }} <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <div class="mini-projects">
+            {%- for p in more %}
+            <article id="{{ p.id }}"{% include ref.html of=p %}>{% if p.tag %}<p class="mini-tag{% if p.team %} team{% endif %}">{{ p.tag | escape }}</p>{% endif %}<h3>{% include linked.html url=p.url text=p.name %}</h3><p>{% assign words = p.description | default: p.summary %}{% include md.html text=words %}</p></article>
+            {%- endfor %}
+          </div>
+        </details>
+        {%- endif %}
+      </div>
+    </section>
+    {%- if papers.size > 0 %}
+    <section class="publications shell" id="publications" aria-labelledby="pub-title">
+      <div class="section-heading"><h2 id="pub-title">{{ page_text.publications_title | default: "Publications" | escape }}<span class="period">.</span></h2>{% if page_text.publications_link.url %}<a class="section-link" href="{{ page_text.publications_link.url | escape }}"><svg class="icon" aria-hidden="true"><use href="#i-{{ page_text.publications_link.icon | default: 'link' }}"/></svg>{{ page_text.publications_link.label | escape }}</a>{% endif %}</div>
+      <div class="filters requires-js" role="group" aria-label="Filter publications"><button data-filter="all" type="button" aria-pressed="true">All</button>{% assign kinds = "journal,conference,workshop,preprint" | split: "," %}{% for kind in kinds %}{% assign some = papers | where: "kind", kind %}{% if some.size > 0 %}<button data-filter="{{ kind }}" type="button" aria-pressed="false">{{ kind | capitalize }}</button>{% endif %}{% endfor %}</div>
+      <p class="sr-only" id="filter-status" aria-live="polite"></p>
+      <ol class="papers">
+        {%- assign years = papers | group_by: "year" | sort: "name" | reverse %}{% for y in years %}{% for p in y.items %}{% if p.kind == "preprint" or p.url contains "arxiv.org" or p.url contains "ssrn" %}{% assign label = "Preprint" %}{% else %}{% assign label = "Paper" %}{% endif %}
+        <li data-kind="{{ p.kind | escape }}" id="pub-{{ p.id }}"{% include ref.html of=p %}><span class="year">{{ p.year | escape }}</span><div><p class="venue">{% include venue.html paper=p %}</p><h3>{% include linked.html url=p.url text=p.title %}</h3><p class="authors">{% include authors.html names=p.authors %}</p></div>{% if p.url %}<a class="paper-link" href="{{ p.url | escape }}" aria-label="{{ label }}: {{ p.title | escape }}"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>{{ label }}</a>{% endif %}</li>
+        {%- endfor %}{% endfor %}
+      </ol>
+      {%- if page_text.publications_note %}
+      <p class="pub-note"{% include ref.html field="portfolio/publications_note" %}>{% include md.html text=page_text.publications_note %}</p>
+      {%- endif %}
+    </section>
+    {%- endif %}{% if page_text.about_lead or page_text.about %}
+    <section id="about" class="about band" aria-labelledby="about-title">
+      <div class="shell about-grid">
+        <div{% include ref.html field="portfolio/about" %}><h2 id="about-title">{{ page_text.about_title | default: "About me" | escape }}<span class="period">.</span></h2><p class="about-lead">{% include md.html text=page_text.about_lead %}</p>{{ page_text.about | replace: "|", "&#124;" | markdownify }}</div>
+        {%- if page_text.facts.size > 0 %}
+        <div class="profile-info"{% include ref.html field="portfolio/facts" %}>
+          {%- for f in page_text.facts %}<div><p class="fact-label">{{ f.label | escape }}</p>{% if f.url %}<a href="{{ f.url | relative_url | escape }}">{% if f.icon %}<svg class="icon" aria-hidden="true"><use href="#i-{{ f.icon }}"/></svg>{% endif %}{{ f.text | escape }}{% if f.code %} <span class="orcid">{{ f.code | escape }}</span>{% endif %}</a>{% else %}<p>{{ f.text | escape }}</p>{% endif %}{% if f.note %}<p>{{ f.note | escape }}</p>{% endif %}</div>{% endfor -%}
+        </div>
+        {%- endif %}
+      </div>
+    </section>
+    {%- endif %}

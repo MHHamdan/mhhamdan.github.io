@@ -1,3 +1,6 @@
+# Awards, newest first.
+#   short_cv: true    shows it on the short CV, if sections.yml lists the awards there
+#   full_cv: false    hides it from the full CV
 - {name: Excellence in Thesis Award, by: École de technologie supérieure, year: "2024"}
 - {name: Dean’s Excellence Awards, by: King Abdulaziz University, year: "2015, 2016"}
 - {name: Prince Prize for Excellence, by: University of Hail, year: "2013"}

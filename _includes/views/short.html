@@ -1,0 +1,50 @@
+{%- comment -%}
+  The short CV (/). All text comes from _data/. The editor renders this same file for its preview.
+{%- endcomment -%}
+{%- assign me = site.data.profile -%}
+{%- assign updates = "" | split: "" -%}
+{%- assign days = site.data.news | group_by_exp: "n", "n.date | append: ''" | sort: "name" | reverse -%}
+{%- for day in days %}{% for n in day.items %}{% assign updates = updates | push: n %}{% endfor %}{% endfor %}
+    <section class="cv-hero{% if updates.size == 0 %} alone{% endif %} shell" aria-labelledby="name">
+      <div>
+        <p class="kicker"{% include ref.html field="profile/headline" %}><span class="kicker-rule" aria-hidden="true"></span>{{ me.headline | escape }}{% if me.degree %}, {{ me.degree | escape }}{% endif %}</p>
+        <h1 id="name"{% include ref.html field="profile/name" %}>{{ me.name | escape | replace: " ", " <br>" }}{% if me.degree %}<span class="print-inline">, {{ me.degree | escape }}</span>{% endif %}<span class="period">.</span></h1>
+        {%- if me.tagline %}
+        <p class="tagline print-only"{% include ref.html field="profile/tagline" %}>{{ me.tagline | escape }}</p>
+        {%- endif %}{% if me.lead %}
+        <p class="lead"{% include ref.html field="profile/lead" %}>{% include md.html text=me.lead %}</p>
+        {%- endif %}{% if me.location %}
+        <p class="location"{% include ref.html field="profile/location" %}><svg class="icon" aria-hidden="true"><use href="#i-location"/></svg>{{ me.location | escape }}</p>
+        {%- endif %}
+        <div class="cv-actions">
+          <a class="button primary" href="{{ '/cv/' | relative_url }}"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>Full CV</a>
+          <a class="button secondary" href="{{ '/projects/' | relative_url }}"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg>Portfolio</a>
+          {% include downloads.html view="short" %}
+        </div>
+        {% include contact.html me=me %}
+      </div>
+      {%- if updates.size > 0 %}
+      <aside class="updates" aria-labelledby="updates-title">
+        <div class="updates-head"><h2 id="updates-title">Latest updates</h2>{% if me.posts_url %}<a class="section-link" href="{{ me.posts_url | escape }}"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg>Posts</a>{% endif %}</div>
+        <ul class="update-list">
+          {%- for n in updates limit: 5 %}
+          {% include update.html item=n %}
+          {%- endfor %}
+        </ul>
+        {%- if updates.size > 5 %}
+        <details class="more-projects"><summary>Earlier updates <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <ul class="update-list">
+            {%- for n in updates offset: 5 %}
+            {% include update.html item=n %}
+            {%- endfor %}
+          </ul>
+        </details>
+        {%- endif %}
+      </aside>
+      {%- endif %}
+    </section>
+
+    <div class="cv-body shell">
+      {%- include sections.html view="short" %}
+      <p class="cv-end">This is the short version. The <a href="{{ '/cv/' | relative_url }}">full CV</a> has every role, publication, award and course, and the <a href="{{ '/projects/' | relative_url }}">portfolio</a> shows the projects in detail.</p>
+    </div>

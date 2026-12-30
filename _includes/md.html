@@ -1,0 +1,2 @@
+{%- comment -%} One line of text with its Markdown (links, bold, italic) turned into HTML. A "|" would start a table. {%- endcomment -%}
+{{- include.text | replace: "|", "&#124;" | markdownify | remove: "<p>" | remove: "</p>" | strip -}}

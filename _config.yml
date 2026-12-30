@@ -1,7 +1,19 @@
-# Site settings. To update the CV, edit the files in _data/ instead (see README.md).
-title: Mohammed Hamdan
-url: https://mhhamdan.github.io
-baseurl: ""
+# Site settings. Your CV itself is in _data/, or open /editor/ on the site to change it there.
+
+# The repository and branch that the editor publishes to. On GitHub Pages the real repository is
+# detected, so a copy of this site works before you change this line.
+repository: MHHamdan/mhhamdan.github.io
+branch: main
+
+# Language of the pages, and the time zone of the "Updated" date.
+lang: en
 timezone: America/Toronto
+
+# GitHub Pages fills in the address of the site. Set these only if you host it somewhere else.
+# url: https://example.com
+# baseurl: /cv
+
 plugins: [jekyll-redirect-from]
-exclude: [README.md, Gemfile, Gemfile.lock, vendor]
+# The editor works with the same templates and data files as the site, so they are published along with it.
+include: [_includes, _data]
+exclude: [README.md, LICENSE, Gemfile, Gemfile.lock, vendor]

@@ -1,0 +1,54 @@
+# Font pairings to choose from; theme.yml names the one in use.
+#   text, heading, mono   CSS font stacks. The font files are declared in assets/fonts/fonts.css.
+#   preload    the font file that the pages load first
+#   tracking   letter spacing: 1 keeps the tight setting made for Instrument Sans, 0 switches it off
+#   word, word_heading    fonts of the Word files, which Word, Google Docs and LibreOffice all have
+- id: instrument
+  name: Instrument Sans
+  note: Clear and contemporary
+  text: "\"Instrument Sans\", \"Helvetica Neue\", Arial, sans-serif"
+  heading: "\"Instrument Sans\", \"Helvetica Neue\", Arial, sans-serif"
+  mono: "\"IBM Plex Mono\", ui-monospace, monospace"
+  preload: /assets/fonts/instrument-sans.woff
+  tracking: 1
+  word: Calibri
+  word_heading: Calibri
+- id: source
+  name: Source Serif and Source Sans
+  note: Scholarly headings, compact text
+  text: "\"Source Sans 3\", \"Helvetica Neue\", Arial, sans-serif"
+  heading: "\"Source Serif 4\", Georgia, serif"
+  mono: "\"IBM Plex Mono\", ui-monospace, monospace"
+  preload: /assets/fonts/source-sans-3.woff2
+  tracking: 0.35
+  word: Calibri
+  word_heading: Cambria
+- id: plex
+  name: IBM Plex Sans
+  note: Technical and even
+  text: "\"IBM Plex Sans\", \"Helvetica Neue\", Arial, sans-serif"
+  heading: "\"IBM Plex Sans\", \"Helvetica Neue\", Arial, sans-serif"
+  mono: "\"IBM Plex Mono\", ui-monospace, monospace"
+  preload: /assets/fonts/ibm-plex-sans.woff2
+  tracking: 0.55
+  word: Arial
+  word_heading: Arial
+- id: literata
+  name: Literata
+  note: Serif throughout, like a book
+  text: Literata, Georgia, serif
+  heading: Literata, Georgia, serif
+  mono: "\"IBM Plex Mono\", ui-monospace, monospace"
+  preload: /assets/fonts/literata.woff2
+  tracking: 0.4
+  word: Cambria
+  word_heading: Cambria
+- id: system
+  name: System fonts
+  note: No downloads, so the pages load fastest
+  text: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif
+  heading: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif
+  mono: ui-monospace, "SF Mono", Consolas, monospace
+  tracking: 0.5
+  word: Arial
+  word_heading: Arial

@@ -1,0 +1,12 @@
+{%- comment -%} Awards, from awards.yml. {%- endcomment -%}
+{%- if include.view == "short" %}{% assign awards = site.data.awards | where: "short_cv", true %}{% else %}{% assign awards = site.data.awards | where_exp: "a", "a.full_cv != false" %}{% endif -%}
+{%- if awards.size > 0 -%}
+      <section class="cv-section" id="awards" aria-labelledby="awards-title">
+        <header><h2 id="awards-title">{{ include.title | escape }}</h2></header>
+        <div>
+          {%- for a in awards %}
+          <article class="entry line"{% include ref.html of=a %}><p class="when">{{ a.year | escape }}</p><p><strong>{% include linked.html url=a.url text=a.name %}</strong>{% if a.by %}, {{ a.by | escape }}{% endif %}</p></article>
+          {%- endfor %}
+        </div>
+      </section>
+{%- endif -%}

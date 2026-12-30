@@ -1,0 +1,26 @@
+{%- comment -%} Certificates and programs, from certifications.yml. {%- endcomment -%}
+{%- if include.view == "short" -%}
+  {%- assign certificates = site.data.certifications | where: "short_cv", true -%}
+  {%- if certificates.size > 0 -%}
+      <section class="cv-section" id="certifications" aria-labelledby="certifications-title">
+        <header><h2 id="certifications-title">{{ include.title | escape }}</h2><a class="section-link" href="{{ '/cv/#certifications' | relative_url }}">All certificates and courses</a></header>
+        <div class="certificates">
+          {%- for c in certificates %}
+          <article class="entry line certificate"{% include ref.html of=c %}><p class="when">{{ c.year | escape }}</p><p><strong>{% assign name = c.short | default: c.name %}{% include linked.html url=c.url text=name %}</strong>{% if c.by %}, {{ c.by | escape }}{% endif %}{% if c.year %}<span class="print-inline"> ({{ c.year | escape }})</span>{% endif %}</p></article>
+          {%- endfor %}
+        </div>
+      </section>
+  {%- endif -%}
+{%- else -%}
+  {%- assign certificates = site.data.certifications | where_exp: "c", "c.full_cv != false" -%}
+  {%- if certificates.size > 0 -%}
+      <section class="cv-section" id="certifications" aria-labelledby="certifications-title">
+        <header><h2 id="certifications-title">{{ include.title | escape }}</h2><p class="section-note">Linked names open the certificate.</p></header>
+        <div class="certificate-list">
+          {%- for c in certificates %}
+          <article class="entry line certificate"{% include ref.html of=c %}><p class="when">{{ c.year | escape }}</p><p><strong>{% include linked.html url=c.url text=c.name %}</strong>{% if c.by %}, {{ c.by | escape }}{% endif %}{% if c.platform %}, {{ c.platform | escape }}{% endif %}{% if c.taught_by %}, taught by {{ c.taught_by | escape }}{% endif %}</p></article>
+          {%- endfor %}
+        </div>
+      </section>
+  {%- endif -%}
+{%- endif -%}

@@ -1,0 +1,78 @@
+/* The CVs on paper and as PDF. The pages load this for print only; the editor's preview loads it on screen.
+   Paper size, margins and text sizes come from _data/theme.yml, through _includes/theme.html. */
+
+/* Exact letter widths, so that the text breaks at the same words on screen, when it is measured, and on paper. */
+html:root { --tracking: .3; font-size: var(--short-size); background: #fff; text-rendering: geometricPrecision; }
+html:root:has(.cv-body.full) { font-size: var(--full-size); }
+/* Some readers of PDF text, such as applicant tracking systems, lose the narrow spaces of these fonts. */
+body * { word-spacing: .05em; }
+
+/* Only the CV itself */
+.site-header, .site-footer, .skip, .updates, .contents, .cv-actions, .kicker, .cv-end, .section-link, .section-note, .contact .icon, .location, .period, .cv-hero h1 br { display: none !important; }
+.print-only { display: block; }
+.print-inline, .print-url { display: inline; }
+.shell { width: 100%; }
+
+/* Links stay clickable in the PDF; a light line shows where they are. */
+a, .update-list a, .prose p a, .entry li a, .entry.line > p a { color: inherit; text-decoration: none; }
+.prose p a, .entry li a, .entry.line > p a, .paper h3 a, .paper h4 a, .custom h3 a { text-decoration: underline; text-decoration-color: #c3c8bd; text-decoration-thickness: .5pt; text-underline-offset: .16em; }
+
+/* Name and contact */
+.cv-hero, .cv-hero.full { display: block; padding: 0 0 .55rem; }
+.cv-hero h1, .cv-hero.full h1 { margin: 0 0 .2rem; font-size: 2.35rem; line-height: 1.05; }
+.tagline { font-size: 1.12rem; }
+.cv-hero .lead { max-width: none; margin-top: .25rem; font-size: 1rem; line-height: 1.4; letter-spacing: 0; }
+.contact { gap: 0 1.2rem; margin-top: .15rem; font-size: .95rem; line-height: 1.4; }
+.contact a { display: inline; font-size: 0; }
+.print-url { font-size: .95rem; font-weight: 400; }
+
+/* Sections and entries */
+.cv-body { padding: 0; }
+/* The title of a section floats beside its text. In a grid, Chrome may move a whole section to the next page. */
+.cv-section { display: flow-root; padding-block: .48rem; }
+.cv-section > header { display: block; float: left; width: 6.9rem; position: static !important; }
+.cv-section > :last-child { margin-left: 7.7rem; }
+.cv-section h2 { font-size: 1.06rem; }
+.entry { grid-template-columns: 6.1rem minmax(0, 1fr); gap: 0 .8rem; padding-block: .22rem; border-top: 0; }
+.entry.line { padding-block: .12rem; }
+.entry h3, .entry h4, .tiles h3 { font-size: 1.04rem; line-height: 1.32; letter-spacing: 0; }
+.org, .what, .entry ul, .entry.line > p:last-child, .note, .skills dd, .skills dt, .tiles p, .interests { margin-top: 0; font-size: .97rem; line-height: 1.38; letter-spacing: 0; }
+.entry ul { margin-top: .2rem; }
+.entry li + li { margin-top: .1rem; }
+.when { font-family: inherit; font-size: .92rem; line-height: 1.48; white-space: nowrap; }
+.refs { margin-top: 0; font-size: .8rem; line-height: 1.6; }
+.team-note { font: inherit; }
+.sub { margin: .7rem 0 .2rem; font-size: .74rem; }
+.prose p { max-width: none; font-size: 1rem; line-height: 1.42; letter-spacing: 0; }
+.prose h3 { margin: .6rem 0 .15rem; font-size: 1rem; }
+.interests { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .05rem 1.4rem; }
+.tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .4rem 1.4rem; }
+.skills { display: block; }
+.skills div { display: block; margin-bottom: .12rem; }
+.skills dt, .skills dd { display: inline; }
+.skills dt::after { content: ": "; }
+.entry.project { display: block; }
+.entry.project h3, .entry.project > p, .team-note { display: inline; }
+.entry.project h3::after { content: ": "; }
+
+/* The short CV has to fit on one page: one line for role and employer, one for authors and venue. */
+.cv-body:not(.full) .cv-section { padding-block: .4rem; }
+.cv-body:not(.full) .entry { padding-block: .15rem; }
+.cv-body:not(.full) .role h3, .cv-body:not(.full) .role .org, .cv-body:not(.full) .paper .org, .cv-body:not(.full) .paper .what { display: inline; }
+.cv-body:not(.full) .role h3 + .org::before, .cv-body:not(.full) .paper .what::before { content: " · "; }
+
+/* Courses run on in one paragraph per platform; so do the certificates of the short CV. */
+.entry.platform { display: block; break-inside: auto; }
+.entry.platform, .entry ul.courses, .certificates { columns: auto; font-size: .97rem; line-height: 1.38; }
+.platform .when { font-size: .97rem; font-weight: 610; line-height: 1.38; letter-spacing: 0; color: var(--ink); }
+.platform .when::after { content: ": "; }
+.platform .when, .entry ul.courses, .courses li, .certificates .entry, .certificates .entry > p { display: inline; }
+.certificates .when { display: none !important; }
+.courses li:not(:last-child)::after, .certificates .entry:not(:last-child)::after { content: "\a0· "; }
+.certificates strong { font-weight: 400; }
+
+/* Page breaks: never inside an entry, never right after a heading. No CSS columns here: when a page break
+   splits them, Chrome adds a column beside the page and shrinks everything to make it fit. */
+.entry, .tiles article, .skills div, .cv-hero { break-inside: avoid; }
+.sub, .prose h3, .cv-section h2 { break-after: avoid; }
+p, li { orphans: 2; widows: 2; }

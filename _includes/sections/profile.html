@@ -1,0 +1,15 @@
+{%- comment -%} The profile text and the interests, from profile.yml. {%- endcomment -%}
+{%- assign me = site.data.profile -%}
+{%- if me.summary or me.interests.size > 0 -%}
+      <section class="cv-section" id="profile" aria-labelledby="profile-title">
+        <header><h2 id="profile-title">{{ include.title | escape }}</h2></header>
+        <div class="prose">
+          {%- if me.summary %}
+          <div{% include ref.html field="profile/summary" %}>{{ me.summary | replace: "|", "&#124;" | markdownify }}</div>
+          {%- endif %}{% if me.interests.size > 0 %}
+          <h3>{{ me.interests_title | default: "Research interests" | escape }}</h3>
+          <ul class="interests"{% include ref.html field="profile/interests" %}>{% for i in me.interests %}<li>{{ i | escape }}</li>{% endfor %}</ul>
+          {%- endif %}
+        </div>
+      </section>
+{%- endif -%}

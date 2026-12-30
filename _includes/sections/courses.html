@@ -1,0 +1,12 @@
+{%- comment -%} Single courses, from courses.yml, grouped by platform. A name can hold Markdown links. {%- endcomment -%}
+{%- if include.view == "short" %}{% assign courses = site.data.courses | where: "short_cv", true %}{% else %}{% assign courses = site.data.courses | where_exp: "c", "c.full_cv != false" %}{% endif -%}
+{%- if courses.size > 0 -%}
+      <section class="cv-section" id="courses" aria-labelledby="courses-title">
+        <header><h2 id="courses-title">{{ include.title | escape }}</h2><p class="section-note">Linked names and numbers open the certificate.</p></header>
+        <div>
+          {%- assign platforms = courses | group_by: "platform" %}{% for p in platforms %}
+          <article class="entry line platform"><p class="when">{{ p.name | escape }}</p><ul class="plain courses">{% for c in p.items %}<li{% include ref.html of=c %}>{% capture name %}{% include md.html text=c.name %}{% endcapture %}{% include linked.html url=c.url html=name %}{% if c.year %}&nbsp;({{ c.year | escape }}){% endif %}</li>{% endfor %}</ul></article>
+          {%- endfor %}
+        </div>
+      </section>
+{%- endif -%}

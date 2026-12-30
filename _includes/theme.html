@@ -1,0 +1,6 @@
+{%- comment -%} The settings of theme.yml as CSS. assets/site.css works out the other shades of the accent. {%- endcomment -%}
+{%- assign theme = site.data.theme -%}
+{%- assign font = site.data.fonts | where: "id", theme.fonts | first -%}
+{%- unless font %}{% assign font = site.data.fonts | first %}{% endunless -%}
+:root{--accent:{{ theme.accent | default: "#bd412c" }};--sans:{{ font.text }};--heading:{{ font.heading }};--mono:{{ font.mono }};--tracking:{{ font.tracking | default: 1 }};--short-size:{{ theme.short_size | default: 8.8 }}pt;--full-size:{{ theme.full_size | default: 9.6 }}pt}
+@page{size:{{ theme.paper | default: "letter" }};margin:11mm 14mm}

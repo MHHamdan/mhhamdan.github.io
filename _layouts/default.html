@@ -1,50 +1,46 @@
+{%- assign me = site.data.profile %}{% assign pages = site.data.pages %}{% assign meta = pages[page.view] %}{% assign version = site.time | date: "%s" -%}
+{%- capture made_title %}{{ me.name }}{% if me.degree %}, {{ me.degree }}{% endif %} | {% if page.view == "full" %}Full CV{% elsif page.view == "portfolio" %}Portfolio{% else %}{{ me.headline | default: "CV" }}{% endif %}{% endcapture -%}
+{%- capture made_description %}{% if page.view == "full" %}Full CV{% elsif page.view == "portfolio" %}Portfolio{% else %}CV{% endif %} of {{ me.name }}{% if me.headline %}, {{ me.headline }}{% endif %}.{% endcapture -%}
+{%- assign title = meta.title | default: made_title %}{% assign description = meta.description | default: made_description -%}
+{%- assign font = site.data.fonts | where: "id", site.data.theme.fonts | first -%}
 <!doctype html>
-<html lang="en">
+<html lang="{{ site.lang | default: 'en' }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f9f9f6">
-  <title>{{ page.title }}</title>
-  <meta name="description" content="{{ page.description }}">
+  <title>{{ title | escape }}</title>
+  <meta name="description" content="{{ description | escape }}">
   <link rel="canonical" href="{{ page.url | absolute_url }}">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="{{ page.title }}">
-  <meta property="og:description" content="{{ page.og_description | default: page.description }}">
+  <meta property="og:title" content="{{ title | escape }}">
+  <meta property="og:description" content="{{ meta.share_description | default: description | escape }}">
   <meta property="og:url" content="{{ page.url | absolute_url }}">
-  <meta property="og:image" content="{{ '/assets/portfolio-preview.jpg' | absolute_url }}">
-  <meta property="og:image:alt" content="Mohammed Hamdan’s research portfolio with a handwritten manuscript detail.">
+  {%- if pages.share_image %}
+  <meta property="og:image" content="{{ pages.share_image | absolute_url }}">
+  <meta property="og:image:alt" content="{{ pages.share_image_alt | escape }}">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
-  <link rel="preload" href="/assets/instrument-sans.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="/assets/site.css">
-  {%- if page.css %}
-  <link rel="stylesheet" href="{{ page.css }}">
   {%- endif %}
-  <script src="/assets/site.js" defer></script>
+  <link rel="icon" href="{{ '/assets/mark.svg' | relative_url }}" type="image/svg+xml">
+  {%- if font.preload %}
+  <link rel="preload" href="{{ font.preload | relative_url }}" as="font" type="font/{{ font.preload | split: '.' | last }}" crossorigin>
+  {%- endif %}
+  <link rel="stylesheet" href="{{ '/assets/fonts/fonts.css' | relative_url }}?v={{ version }}">
+  <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}?v={{ version }}">
+  {%- unless page.view == "portfolio" %}
+  <link rel="stylesheet" href="{{ '/assets/cv.css' | relative_url }}?v={{ version }}">
+  <link rel="stylesheet" href="{{ '/assets/print.css' | relative_url }}?v={{ version }}" media="print">
+  {%- endunless %}
+  <style>{% include theme.html %}</style>
+  <script src="{{ '/assets/site.js' | relative_url }}?v={{ version }}" defer></script>
 </head>
-<body>
+<body data-base="{{ '/' | relative_url }}" data-name="{{ me.name | escape }}" data-paper="{{ site.data.theme.paper | default: 'letter' }}">
   {% include icons.html %}
   <a class="skip" href="#main">Skip to content</a>
-  <header class="site-header">
-    <div class="shell nav-layout">
-      <a class="brand" href="/" aria-label="Mohammed Hamdan, home"><svg class="brand-mark" aria-hidden="true"><use href="#i-mark"/></svg><span>Mohammed Hamdan</span></a>
-      <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>Menu</button>
-      <nav id="site-nav" class="nav" aria-label="Main navigation">
-        {%- if page.url == "/projects/" %}
-        <a href="#overview" aria-current="location">Overview</a><a href="#projects">Projects</a><a href="#publications">Publications</a><a href="#about">About</a><a href="/cv/">CV</a>
-        {%- else %}
-        <a href="/"{% if page.url == "/" %} aria-current="page"{% endif %}>Short CV</a><a href="/cv/"{% if page.url == "/cv/" %} aria-current="page"{% endif %}>Full CV</a><a href="/projects/">Portfolio</a>
-        {%- endif %}
-        <a class="nav-github" href="https://github.com/MHHamdan"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
-      </nav>
-    </div>
-  </header>
+{% include site-header.html %}
   <main id="main">
 {{ content }}
   </main>
-  <footer class="site-footer shell">
-    <div class="footer-line"><a class="brand" href="/"><svg class="brand-mark" aria-hidden="true"><use href="#i-mark"/></svg><span>Mohammed Hamdan</span></a><div class="footer-links"><a href="https://github.com/MHHamdan">GitHub</a><a href="https://scholar.google.com/citations?user=gx_Dn_kAAAAJ">Google Scholar</a><a href="https://www.linkedin.com/in/mohammed-hamdan-b4545316a/">LinkedIn</a><span class="updated">Updated {{ site.time | date: "%B %Y" }}</span></div></div>
-    {% if page.credits %}{% include image-credits.html %}{% endif %}
-  </footer>
+{% include site-footer.html %}
 </body>
 </html>

@@ -1,0 +1,82 @@
+---
+# The CV editor. It is a static page: it reads assets/cv-data.json, keeps drafts in the browser, and
+# publishes through the GitHub API. Delete this folder if you do not want it.
+layout: null
+---
+{%- assign version = site.time | date: "%s" -%}
+<!doctype html>
+<html lang="{{ site.lang | default: 'en' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <!-- Only this site and the three pinned libraries may run code here, and data can only go to GitHub. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net/npm/docx@9.22.0/ https://cdn.jsdelivr.net/npm/js-yaml@5.6.2/ https://cdn.jsdelivr.net/npm/liquidjs@10.31.2/; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://api.github.com; frame-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>CV editor</title>
+  <link rel="icon" href="{{ '/assets/mark.svg' | relative_url }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ '/assets/fonts/fonts.css' | relative_url }}?v={{ version }}">
+  <link rel="stylesheet" href="{{ '/editor/editor.css' | relative_url }}?v={{ version }}">
+  <style>:root{--accent:{{ site.data.theme.accent | default: "#bd412c" }}}</style>
+  <script type="module" src="{{ '/editor/main.js' | relative_url }}?v={{ version }}"></script>
+</head>
+<body data-base="{{ '/' | relative_url }}" data-pane="edit">
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="e-mark" viewBox="0 0 32 32"><path d="M3 10V3h7m12 0h7v7m0 12v7h-7m-12 0H3v-7" fill="none" stroke="currentColor" stroke-width="2.5"/>{% include mark.html %}</symbol>
+    <symbol id="e-drag" viewBox="0 0 24 24"><path d="M9 5.5h.01M15 5.5h.01M9 12h.01M15 12h.01M9 18.5h.01M15 18.5h.01" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+    <symbol id="e-trash" viewBox="0 0 24 24"><path d="M4.5 6.5h15M9.5 6V4h5v2M6.5 6.5l.8 13.5h9.4l.8-13.5M10.3 10.5v6M13.7 10.5v6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="e-copy" viewBox="0 0 24 24"><path d="M8.5 8.5h11v11h-11zM15.5 8V4.5h-11v11H8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="e-plus" viewBox="0 0 24 24"><path d="M5 12h14m-7-7v14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="e-fold" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="e-undo" viewBox="0 0 24 24"><path d="M8.5 5 4 9.5 8.5 14M4.5 9.5H14a5.5 5.5 0 0 1 0 11h-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="e-redo" viewBox="0 0 24 24"><path d="M15.5 5 20 9.5 15.5 14M19.5 9.5H10a5.5 5.5 0 0 0 0 11h3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+
+  <div id="loading" role="status"><p>Loading your CV…</p></div>
+
+  <div id="app" hidden>
+    <header id="bar">
+      <h1><a class="home" href="{{ '/' | relative_url }}" title="Back to the site"><svg class="mark" aria-hidden="true"><use href="#e-mark"/></svg><span>CV editor</span></a></h1>
+      <p id="state"><span id="dot" hidden></span><span id="status" role="status"></span><button type="button" id="reset" class="quiet" disabled>Reset to live site data</button></p>
+      <div class="tools">
+        <button type="button" id="undo" class="small" aria-label="Undo" title="Undo" disabled><svg class="icon" aria-hidden="true"><use href="#e-undo"/></svg></button>
+        <button type="button" id="redo" class="small" aria-label="Redo" title="Redo" disabled><svg class="icon" aria-hidden="true"><use href="#e-redo"/></svg></button>
+        <button type="button" id="import" class="line">Import</button>
+        <div class="menu">
+          <button type="button" id="export" class="line" aria-haspopup="true" aria-expanded="false" aria-controls="export-menu">Export</button>
+          <div id="export-menu" hidden>
+            <p id="m1">Short CV</p>
+            <div class="two" role="group" aria-labelledby="m1"><button type="button" data-export="pdf-short">PDF</button><button type="button" data-export="word-short">Word</button></div>
+            <p id="m2">Full CV</p>
+            <div class="two" role="group" aria-labelledby="m2"><button type="button" data-export="pdf-full">PDF</button><button type="button" data-export="word-full">Word</button></div>
+            <p id="m3">Data</p>
+            <div role="group" aria-labelledby="m3"><button type="button" data-export="zip">Data files <span>.zip</span></button><button type="button" data-export="json">Backup <span>.json</span></button><button type="button" data-export="resume">JSON Resume <span>.json</span></button></div>
+          </div>
+        </div>
+        <button type="button" id="publish" class="solid">Publish</button>
+      </div>
+    </header>
+
+    <nav id="rail" aria-label="Parts of the CV"></nav>
+    <main id="form" tabindex="-1" aria-label="Form"></main>
+
+    <section id="viewer" aria-label="Preview">
+      <div id="split" role="separator" aria-orientation="vertical" aria-label="Width of the form" aria-valuemin="330" aria-valuemax="1200" aria-valuenow="480" tabindex="0"></div>
+      <div id="viewer-bar">
+        <div class="segments" role="radiogroup" aria-label="Page">
+          <label><input type="radio" name="view" value="short" checked><span>Short CV</span></label><label><input type="radio" name="view" value="full"><span>Full CV</span></label><label><input type="radio" name="view" value="portfolio"><span>Portfolio</span></label>
+        </div>
+        <div class="segments" id="mode" role="radiogroup" aria-label="How to show it">
+          <label><input type="radio" name="mode" value="paper" checked><span>Paper</span></label><label><input type="radio" name="mode" value="web"><span>Web</span></label>
+        </div>
+        <p id="fit" role="status"></p>
+      </div>
+      <div id="desk" tabindex="0" role="region" aria-label="Page preview. Select a part of the page to edit it."><div id="sheet"><iframe id="page" title="Preview of the page" sandbox="allow-same-origin"></iframe></div></div>
+    </section>
+
+    <nav id="panes" aria-label="Form or preview"><button type="button" data-pane-button="edit" aria-pressed="true">Edit</button><button type="button" data-pane-button="preview" aria-pressed="false">Preview</button></nav>
+  </div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <noscript><p style="padding:2rem">The CV editor needs JavaScript.</p></noscript>
+</body>
+</html>

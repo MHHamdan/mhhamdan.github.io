@@ -1,10 +1,15 @@
-# Degrees, newest first. "short" is the one-line version on the home page.
+# Degrees, newest first. "short" is the one-line version of the degree for the short CV.
+#   short_cv: true    shows it on the short CV
+#   full_cv: false    hides it from the full CV
 - degree: Ph.D. in Engineering (Artificial Intelligence and Computer Vision)
   short: Ph.D., Engineering (AI and computer vision)
   school: École de technologie supérieure (ÉTS), Montréal
   dates: 2019 – 2024
+  short_cv: true
   notes:
-    - "Thesis: *Towards Efficient End-to-End Multi-Scale Handwritten Document Recognition via Deep Learning*."
+    - >-
+      Thesis: *Towards Efficient End-to-End Multi-Scale Handwritten Document Recognition via Deep
+      Learning*.
     - "Supervisor: Prof. Mohamed Cheriet."
     - Excellence in Thesis Award (2024). GPA 4.00/4.30.
 
@@ -12,6 +17,7 @@
   short: M.Sc., Computer Science (NLP)
   school: King Abdulaziz University, Jeddah
   dates: 2015 – 2018
+  short_cv: true
   notes:
     - Dean’s Excellence Awards (2015, 2016). GPA 4.64/5.00.
 
@@ -19,5 +25,6 @@
   short: B.Sc., Computer Education
   school: University of Hail
   dates: 2009 – 2013
+  short_cv: true
   notes:
     - First Class Honours. GPA 3.93/4.00.

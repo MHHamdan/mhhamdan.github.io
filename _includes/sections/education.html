@@ -1,0 +1,23 @@
+{%- comment -%} Degrees, from education.yml. {%- endcomment -%}
+{%- if include.view == "short" %}{% assign degrees = site.data.education | where: "short_cv", true %}{% else %}{% assign degrees = site.data.education | where_exp: "e", "e.full_cv != false" %}{% endif -%}
+{%- if degrees.size > 0 -%}
+      <section class="cv-section" id="education" aria-labelledby="education-title">
+        <header><h2 id="education-title">{{ include.title | escape }}</h2></header>
+        <div>
+          {%- for e in degrees %}
+          <article class="entry{% if include.view == 'short' %} role{% endif %}"{% include ref.html of=e %}>
+            <p class="when">{{ e.dates | escape }}</p>
+            {%- if include.view == "short" %}
+            <div><h3>{{ e.short | default: e.degree | escape }}</h3><p class="org">{{ e.school | escape }}</p></div>
+            {%- else %}
+            <div>
+              <h3>{{ e.degree | escape }}</h3>
+              <p class="org">{{ e.school | escape }}</p>
+              {% if e.notes.size > 0 %}<ul class="plain">{% for n in e.notes %}<li>{% include md.html text=n %}</li>{% endfor %}</ul>{% endif %}
+            </div>
+            {%- endif %}
+          </article>
+          {%- endfor %}
+        </div>
+      </section>
+{%- endif -%}

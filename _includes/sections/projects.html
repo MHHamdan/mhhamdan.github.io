@@ -1,0 +1,29 @@
+{%- comment -%} Projects, from projects.yml. {%- endcomment -%}
+{%- if include.view == "short" -%}
+  {%- assign projects = site.data.projects | where: "short_cv", true -%}
+  {%- if projects.size > 0 -%}
+      <section class="cv-section" id="projects" aria-labelledby="projects-title">
+        <header><h2 id="projects-title">{{ include.title | escape }}</h2><a class="section-link" href="{{ '/projects/#projects' | relative_url }}">Full portfolio</a></header>
+        <div class="tiles">
+          {%- for p in projects %}
+          <article{% include ref.html of=p %}><h3><a href="{{ '/projects/#' | append: p.id | relative_url }}">{{ p.name | escape }}</a></h3><p>{% assign words = p.summary | default: p.description %}{% include md.html text=words %}</p></article>
+          {%- endfor %}
+        </div>
+      </section>
+  {%- endif -%}
+{%- else -%}
+  {%- assign projects = site.data.projects | where_exp: "p", "p.full_cv != false" -%}
+  {%- if projects.size > 0 -%}
+      <section class="cv-section" id="projects" aria-labelledby="projects-title">
+        <header><h2 id="projects-title">{{ include.title | escape }}</h2><a class="section-link" href="{{ '/projects/#projects' | relative_url }}">Full portfolio</a></header>
+        <div>
+          {%- for p in projects %}
+          <article class="entry line project" id="project-{{ p.id }}"{% include ref.html of=p %}>
+            <h3><a href="{{ '/projects/#' | append: p.id | relative_url }}">{{ p.name | escape }}</a></h3>
+            <p>{% assign words = p.summary | default: p.description %}{% include md.html text=words %}{% if p.team %} <span class="team-note">{{ p.tag | escape }}</span>{% endif %}</p>
+          </article>
+          {%- endfor %}
+        </div>
+      </section>
+  {%- endif -%}
+{%- endif -%}

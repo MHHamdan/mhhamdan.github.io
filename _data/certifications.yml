@@ -1,7 +1,8 @@
 # Certificates and programs, newest first. Single courses go in courses.yml.
 # Optional: url links to the certificate, platform names the site that hosts it,
 # taught_by names the instructors.
-# short_cv: true also shows the entry on the short CV ("short" is its name there).
+# short_cv: true also shows the entry on the short CV ("short" is its name there);
+# full_cv: false hides it from the full CV.
 - name: "AI Agent Engineering: From ReAct, Agentic RAG to Multi-Agent Orchestration"
   short: AI Agent Engineering
   by: Maven

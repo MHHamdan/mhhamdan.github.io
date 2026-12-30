@@ -1,26 +1,33 @@
-# Who you are: used at the top of the short CV (/) and the full CV (/cv/).
+# Who you are: used at the top of the CV pages, in the menu and in the Word files.
+#   lead            two sentences for the short CV
+#   summary         the longer profile text of the full CV
+#   email, phone    optional; everyone can see them on the site
+#   name_variants   other spellings of your name in author lists, set in bold like the name itself
+#   citations       optional line above the publications on the full CV; update it now and then
+#   links           icon: scholar, github, linkedin, mail, globe, file, play or link
+#   posts_url       optional link beside the latest updates
+# Texts can hold Markdown: **bold**, *italic* and [links](https://example.com).
 name: Mohammed Hamdan
+
+name_variants:
+  - Mohammed H. Hamdan
+
 degree: Ph.D.
 headline: AI researcher
 tagline: Trustworthy AI, agentic systems and multimodal evaluation
 location: Montréal, QC, Canada
 
-# Optional. Add an address here to show it on both CV pages; leave it out and LinkedIn is the contact.
-# email: you@example.com
-
-# Two sentences for the home page.
 lead: >-
   Postdoctoral researcher with a Ph.D. in Engineering (AI and computer vision). I work on reliable
   model evaluation, autonomous LLM agents, multimodal understanding and uncertainty quantification.
 
-# The longer summary at the top of the full CV.
 summary: >-
   Postdoctoral researcher with a Ph.D. in Engineering (AI and computer vision) and a research record
-  spanning reliable model evaluation, autonomous LLM agents, multimodal understanding and uncertainty
-  quantification. First author of [SAGE](https://doi.org/10.1109/TAI.2026.3731348) (IEEE Transactions
-  on Artificial Intelligence, 2026), a framework for deployment-oriented evaluation and governance of
-  LLM agents, and [CaliDoc](https://arxiv.org/abs/2612.17853) (WACV 2027, accepted for oral
-  presentation), a field-level framework for conformal risk control and annotation auditing. My
+  spanning reliable model evaluation, autonomous LLM agents, multimodal understanding and
+  uncertainty quantification. First author of [SAGE](https://doi.org/10.1109/TAI.2026.3731348) (IEEE
+  Transactions on Artificial Intelligence, 2026), a framework for deployment-oriented evaluation and
+  governance of LLM agents, and [CaliDoc](https://arxiv.org/abs/2612.17853) (WACV 2027, accepted for
+  oral presentation), a field-level framework for conformal risk control and annotation auditing. My
   research combines rigorous experimental protocols with open-source software and scalable GPU
   computing.
 
@@ -40,9 +47,7 @@ links:
   - {label: Kaggle, icon: link, url: "https://www.kaggle.com/mohammedhamdan"}
   - {label: ORCID, icon: link, url: "https://orcid.org/0000-0002-2711-2403"}
 
-# Optional line above the publications on the full CV. Update it now and then, or delete it.
 citations: 113 citations and an h-index of 6 on Google Scholar (December 2026).
-
 posts_url: https://www.linkedin.com/in/mohammed-hamdan-b4545316a/recent-activity/all/
 
 mentoring: >-

@@ -1,0 +1,28 @@
+{%- comment -%}
+  The full CV (/cv/). All text comes from _data/. The editor renders this same file for its preview.
+{%- endcomment -%}
+{%- assign me = site.data.profile -%}
+{%- capture sections %}{% include sections.html view="full" %}{% endcapture %}
+    <section class="cv-hero full shell" aria-labelledby="name">
+      <div>
+        <p class="kicker"><span class="kicker-rule" aria-hidden="true"></span>Curriculum vitae</p>
+        <h1 id="name"{% include ref.html field="profile/name" %}>{{ me.name | escape }}{% if me.degree %}, {{ me.degree | escape }}{% endif %}</h1>
+        {%- if me.headline or me.tagline %}
+        <p class="tagline"{% include ref.html field="profile/tagline" %}>{% if me.headline %}{{ me.headline | escape }}.{% endif %}{% if me.tagline %} {{ me.tagline | escape }}.{% endif %}</p>
+        {%- endif %}{% if me.location %}
+        <p class="location"{% include ref.html field="profile/location" %}><svg class="icon" aria-hidden="true"><use href="#i-location"/></svg>{{ me.location | escape }}</p>
+        {%- endif %}
+        {% include contact.html me=me %}
+      </div>
+      <div class="cv-actions">
+        {% include downloads.html view="full" %}
+        <a class="button secondary" href="{{ '/projects/' | relative_url }}"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg>Portfolio</a>
+      </div>
+      <nav class="contents" aria-label="Sections of this CV">
+        {{ contents }}
+      </nav>
+    </section>
+
+    <div class="cv-body full shell">
+      {{- sections }}
+    </div>

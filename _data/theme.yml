@@ -1,0 +1,12 @@
+# The look of the site, the PDF and the Word files.
+#   accent      any colour, as #rrggbb; darker and lighter shades are worked out from it
+#   fonts       the id of a pairing in fonts.yml
+#   paper       letter or a4
+#   short_size, full_size   text size in points when a CV is printed. The short CV has to fit on one page.
+#   mark        optional logo: an SVG path drawn in the 32 × 32 frame. Without it, the frame holds your initials.
+accent: "#bd412c"
+fonts: instrument
+paper: letter
+short_size: 8.8
+full_size: 9.6
+mark: m8 23 5-14h3l.6 8.2 5-8.2H25l-5 14h-3.4l2.3-6.4-3.4 5.4H13l-.5-5.6-2.3 6.6Z

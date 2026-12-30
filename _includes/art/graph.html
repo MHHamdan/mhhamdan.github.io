@@ -1,0 +1,5 @@
+<div class="project-art graph-art" aria-hidden="true"><div class="graph">
+  <div class="graph-col">{% for i in include.art.inputs %}<span>{{ i | escape }}</span>{% endfor %}</div>
+  <div class="graph-col mid">{% if include.art.hub %}<span class="hub">{{ include.art.hub | escape }}</span>{% endif %}{% if include.art.branch %}<span class="fork">{{ include.art.branch | escape }}</span>{% endif %}</div>
+  <div class="graph-col end">{% if include.art.output %}<span class="out">{{ include.art.output | escape }}</span>{% endif %}</div>
+</div></div>

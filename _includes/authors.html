@@ -1,2 +1,9 @@
-{%- comment -%} The author list with your own name in bold. {%- endcomment -%}
-{{ include.names | replace: "Mohammed Hamdan", "<strong>Mohammed Hamdan</strong>" | replace: "Mohammed H. Hamdan", "<strong>Mohammed H. Hamdan</strong>" }}
+{%- comment -%} The author list with your own name, and its other spellings, in bold. {%- endcomment -%}
+{%- assign authors = include.names | escape -%}
+{%- assign mine = site.data.profile.name | escape -%}
+{%- if mine != "" %}{% capture bold %}<strong>{{ mine }}</strong>{% endcapture %}{% assign authors = authors | replace: mine, bold %}{% endif -%}
+{%- for variant in site.data.profile.name_variants -%}
+  {%- assign mine = variant | escape -%}
+  {%- if mine != "" %}{% capture bold %}<strong>{{ mine }}</strong>{% endcapture %}{% assign authors = authors | replace: mine, bold %}{% endif -%}
+{%- endfor -%}
+{{- authors -}}

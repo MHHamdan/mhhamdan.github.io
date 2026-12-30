@@ -1,9 +1,17 @@
-# One row per group, on both CV pages.
+# One row per group. The languages in profile.yml follow as the last row.
+#   short_cv: true    shows the group on the short CV
+#   full_cv: false    hides it from the full CV
 - group: AI and evaluation
-  items: LLMs, VLMs, RAG, agentic workflows (LangGraph, LangChain, CrewAI), conformal prediction, calibration, OOD evaluation, benchmark auditing, MAPPO
+  items: >-
+    LLMs, VLMs, RAG, agentic workflows (LangGraph, LangChain, CrewAI), conformal prediction,
+    calibration, OOD evaluation, benchmark auditing, MAPPO
+  short_cv: true
 - group: Machine learning
   items: PyTorch, PyTorch Lightning, TensorFlow, Hugging Face, LoRA/QLoRA, CLIP, BLIP, JEPA
+  short_cv: true
 - group: Research engineering
   items: Python, SQL, FastAPI, Docker, Podman, SLURM, multi-GPU training on H100
+  short_cv: true
 - group: Cloud and platform
   items: Azure, AWS, GCP, Terraform, Kubernetes (AKS, EKS), CI/CD, PowerShell, Bash
+  short_cv: true

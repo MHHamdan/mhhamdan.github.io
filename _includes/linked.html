@@ -1,2 +1,3 @@
-{%- comment -%} A title that links to its page, or plain text when there is no link yet. {%- endcomment -%}
-{%- if include.url %}<a href="{{ include.url }}">{{ include.text }}</a>{% else %}{{ include.text }}{% endif -%}
+{%- comment -%} A title that links to its page, or plain text when there is no link yet. Pass text, or html if it is already HTML. {%- endcomment -%}
+{%- if include.html %}{% assign linked_title = include.html %}{% else %}{% assign linked_title = include.text | escape %}{% endif -%}
+{%- if include.url %}<a href="{{ include.url | relative_url | escape }}">{{ linked_title }}</a>{% else %}{{ linked_title }}{% endif -%}

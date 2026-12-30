@@ -1,0 +1,17 @@
+{%- assign me = site.data.profile %}{% assign github = me.links | where: "icon", "github" | first -%}
+  <header class="site-header">
+    <div class="shell nav-layout">
+      <a class="brand" href="{{ '/' | relative_url }}" aria-label="{{ me.name | escape }}, home"><svg class="brand-mark" aria-hidden="true"><use href="#i-mark"/></svg><span>{{ me.name | escape }}</span></a>
+      <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>Menu</button>
+      <nav id="site-nav" class="nav" aria-label="Main navigation">
+        {%- if page.view == "portfolio" %}
+        <a href="#overview" aria-current="location">Overview</a><a href="#projects">Projects</a>{% if site.data.publications.size > 0 %}<a href="#publications">Publications</a>{% endif %}{% if site.data.portfolio.about_lead or site.data.portfolio.about %}<a href="#about">About</a>{% endif %}<a href="{{ '/cv/' | relative_url }}">CV</a>
+        {%- else %}
+        <a href="{{ '/' | relative_url }}"{% if page.view == "short" %} aria-current="page"{% endif %}>Short CV</a><a href="{{ '/cv/' | relative_url }}"{% if page.view == "full" %} aria-current="page"{% endif %}>Full CV</a><a href="{{ '/projects/' | relative_url }}">Portfolio</a>
+        {%- endif %}
+        {%- if github %}
+        <a class="nav-github" href="{{ github.url | escape }}"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
+        {%- endif %}
+      </nav>
+    </div>
+  </header>

@@ -2,17 +2,20 @@
 #
 #   summary       one line for the CV pages
 #   description   the longer text on the portfolio page (leave it out to reuse "summary")
-#   short_cv: true   also shows the project on the home page
-#   team: true       marks team work, so the label is coloured differently
-#   section       leave it out and the project goes under "More projects".
-#                 "featured" and "handwriting" are the large cards: they use problem / my_part / built
-#                 and can name an artwork file from _includes/art/ in "art"
+#   short_cv: true     also shows the project on the short CV
+#   full_cv: false     hides it from the full CV; portfolio: false hides it from the portfolio
+#   team: true         marks team work, so the label is coloured differently
+#   section       the id of a group in portfolio.yml, which makes the project a large card with
+#                 problem, my_part, built and links. Leave it out and it goes under "More projects".
+#   art           picture of a large card. "style" is one of the files in _includes/art/:
+#                   receipt (image, label) · graph (inputs, hub, branch, output) · citation (text)
+#                   layout (image, tokens) · transcript (image, text) · image (image, alt)
 
 - id: calidoc
   name: CaliDoc
   url: https://github.com/MHHamdan/CaliDoc
   section: featured
-  art: calidoc.html
+  art: {style: receipt, image: /assets/cord-receipt.webp, label: REVIEW}
   tag: My research · with Prof. Mohamed Cheriet
   short_cv: true
   label: Field-level calibration
@@ -22,8 +25,7 @@
   problem: >-
     A model can be confident about each word but still return a wrong total or date. Downstream
     systems use whole fields, so that is what needs a reliability check.
-  my_part: >-
-    I designed the method, ran the experiments, and wrote the code, the paper and the demo.
+  my_part: I designed the method, ran the experiments, and wrote the code, the paper and the demo.
   built: >-
     A calibration layer that sends each extracted field to pass, review or abstain, plus an audit
     that flags likely annotation errors. It is evaluated on four receipt and form datasets.
@@ -36,7 +38,17 @@
   name: InvestmentIQ
   url: https://github.com/MHHamdan/InvestmentIQ
   section: featured
-  art: investmentiq.html
+  art:
+    style: graph
+    inputs:
+      - Financial
+      - Qualitative
+      - Context
+      - Workforce
+      - Market
+    hub: Signal fusion
+    branch: Conflict? → debate
+    output: HOLD
   tag: Team capstone, Agentic AI course · 3 people · 2025
   team: true
   label: Multi-agent orchestration
@@ -65,7 +77,7 @@
   name: Auralynq-RAG
   url: https://github.com/MHHamdan/Auralynq-RAG
   section: featured
-  art: auralynq.html
+  art: {style: citation, text: …prunes weak paths}
   tag: Independent open source · 2026
   short_cv: true
   label: Grounded answers over PDFs
@@ -93,7 +105,7 @@
   name: FasterHAND
   url: https://github.com/MHHamdan/Faster-HAND
   section: handwriting
-  art: fasterhand.html
+  art: {style: layout, image: /assets/letter-page.webp, tokens: ["<page>", "<body>", "</body>"]}
   tag: My research · with A. Rahiche and M. Cheriet
   short_cv: true
   label: Document layout
@@ -119,14 +131,13 @@
   name: HTR-JAND
   url: https://github.com/MHHamdan/htrjand
   section: handwriting
-  art: htr-jand.html
+  art: {style: transcript, image: /assets/line-sample.webp, text: With my sincere prayers}
   tag: My research · with A. Rahiche and M. Cheriet
   label: Handwriting recognition
   summary: >-
     A compact handwritten-line recognizer trained by a larger teacher model and evaluated on five
     public datasets.
-  problem: >-
-    Accurate line recognizers are often too large to run cheaply on big archives.
+  problem: Accurate line recognizers are often too large to run cheaply on big archives.
   my_part: >-
     I designed the architecture and the distillation setup, ran the experiments, and released the
     code and models.
@@ -226,8 +237,7 @@
   name: VectorSphere
   url: https://github.com/MHHamdan/VectorSphere
   tag: Independent
-  description: >-
-    A semantic search system that combines vector search, keyword retrieval and reranking.
+  description: A semantic search system that combines vector search, keyword retrieval and reranking.
 
 - id: shl-2026
   name: "SHL Challenge 2026: FeatureFlyers"
@@ -260,13 +270,13 @@
   url: https://www.kaggle.com/mohammedhamdan
   tag: Competitions and notebooks
   summary: >-
-    5th of 50 teams in the OpenCV PyTorch course segmentation challenge and 890th of 7,573 in 30 Days
-    of ML. Notebooks for Feedback Prize – English Language Learning (2022) and GPT-OSS-20B red-teaming
-    (2025).
+    5th of 50 teams in the OpenCV PyTorch course segmentation challenge and 890th of 7,573 in 30
+    Days of ML. Notebooks for Feedback Prize – English Language Learning (2022) and GPT-OSS-20B
+    red-teaming (2025).
   description: >-
     [Feedback Prize – English Language
     Learning](https://github.com/MHHamdan/Kaggle-Competition-Feedback-Prize---English-Language-Learning)
     (2022): a DeBERTa scoring pipeline adapted from a credited public notebook. [GPT-OSS-20B
     red-teaming](https://github.com/MHHamdan/Kaggle) (2025): my findings and the tools I used to
-    reproduce them. Best results: 5th of 50 teams in the OpenCV PyTorch course segmentation challenge,
-    and 890th of 7,573 in 30 Days of ML.
+    reproduce them. Best results: 5th of 50 teams in the OpenCV PyTorch course segmentation
+    challenge, and 890th of 7,573 in 30 Days of ML.

@@ -1,0 +1,12 @@
+# Entries of the sections you add yourself, under the id that the section has in sections.yml.
+#   title       needed; url links it
+#   org, dates  optional
+#   text        a sentence or two; points is a list. Both can hold Markdown.
+#   short_cv: true   shows the entry on the short CV; full_cv: false hides it from the full CV
+#
+# volunteering:
+#   - title: Workshop organizer
+#     org: Local meetup
+#     dates: 2027 – present
+#     text: Runs a monthly reading group.
+{}

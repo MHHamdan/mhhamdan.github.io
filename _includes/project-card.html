@@ -1,22 +1,30 @@
 {%- assign p = include.project -%}
-<article class="project-card" id="{{ p.id }}">
-            {% if p.art %}{% include art/{{ p.art }} %}{% endif %}
-            <div class="project-copy">{% if p.label %}<p class="art-label"><i></i>{{ p.label }}</p>{% endif %}<h3>{% include linked.html url=p.url text=p.name %}</h3>
-              <p class="role-tag{% if p.team %} team{% endif %}">{{ p.tag }}</p>
+<article class="project-card" id="{{ p.id }}"{% include ref.html of=p %}>
+            {% if p.art.style %}{% include art/{{ p.art.style }}.html art=p.art %}{% endif %}
+            <div class="project-copy">{% if p.label %}<p class="art-label"><i></i>{{ p.label | escape }}</p>{% endif %}<h3>{% include linked.html url=p.url text=p.name %}</h3>
+              {%- if p.tag %}
+              <p class="role-tag{% if p.team %} team{% endif %}">{{ p.tag | escape }}</p>
+              {%- endif %}
+              {%- if p.problem or p.my_part or p.built %}
               <dl class="facts">
                 {%- if p.problem %}
-                <div><dt>Problem</dt><dd>{{ p.problem | markdownify | remove: "<p>" | remove: "</p>" | strip }}</dd></div>
+                <div><dt>Problem</dt><dd>{% include md.html text=p.problem %}</dd></div>
                 {%- endif %}{% if p.my_part %}
-                <div><dt>My part</dt><dd>{{ p.my_part | markdownify | remove: "<p>" | remove: "</p>" | strip }}</dd></div>
+                <div><dt>My part</dt><dd>{% include md.html text=p.my_part %}</dd></div>
                 {%- endif %}{% if p.built %}
-                <div><dt>Built</dt><dd>{{ p.built | markdownify | remove: "<p>" | remove: "</p>" | strip }}</dd></div>
+                <div><dt>Built</dt><dd>{% include md.html text=p.built %}</dd></div>
                 {%- endif %}
               </dl>
-              {%- if p.credit %}
-              <p class="credit">{{ p.credit | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>
-              {%- endif %}{% if p.note %}
-              <p class="link-note">{{ p.note | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>
+              {%- else %}
+              <p>{% assign words = p.description | default: p.summary %}{% include md.html text=words %}</p>
               {%- endif %}
-              <div class="card-links">{% for l in p.links %}<a href="{{ l.url }}"><svg class="icon" aria-hidden="true"><use href="#i-{{ l.icon | default: 'link' }}"/></svg>{{ l.label }}</a>{% endfor %}</div>
+              {%- if p.credit %}
+              <p class="credit">{% include md.html text=p.credit %}</p>
+              {%- endif %}{% if p.note %}
+              <p class="link-note">{% include md.html text=p.note %}</p>
+              {%- endif %}
+              {%- if p.links.size > 0 %}
+              <div class="card-links">{% for l in p.links %}<a href="{{ l.url | relative_url | escape }}"><svg class="icon" aria-hidden="true"><use href="#i-{{ l.icon | default: 'link' }}"/></svg>{{ l.label | escape }}</a>{% endfor %}</div>
+              {%- endif %}
             </div>
           </article>

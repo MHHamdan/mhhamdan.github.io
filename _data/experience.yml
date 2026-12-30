@@ -1,6 +1,8 @@
 # Roles, newest first. Every role is on the full CV.
-#   short_cv: true   also shows it on the home page, using "summary"
-#   earlier: true    shows it as a single line under "Earlier roles"
+#   short_cv: true    also shows it on the short CV, using "summary"
+#   full_cv: false    hides it from the full CV
+#   earlier: true     shows it as a single line under "Earlier roles"
+#   highlights        points for the full CV; they can hold Markdown links
 
 - id: york
   role: Visiting Postdoctoral Researcher
@@ -10,9 +12,13 @@
   short_cv: true
   summary: Multimodal extraction and evidence-linked review of geotechnical documents.
   highlights:
-    - Develop multimodal extraction and evidence-linked review of geotechnical documents with Prof. Rashid Bashir and collaborators.
+    - >-
+      Develop multimodal extraction and evidence-linked review of geotechnical documents with Prof.
+      Rashid Bashir and collaborators.
     - Design benchmark, validation and audit workflows for reliable output.
-    - Evaluate multimodal model outputs against source evidence, investigate unsupported predictions, and run large-scale GPU inference on research computing infrastructure.
+    - >-
+      Evaluate multimodal model outputs against source evidence, investigate unsupported
+      predictions, and run large-scale GPU inference on research computing infrastructure.
 
 - id: sita
   role: Cloud / Platform Infrastructure Engineer
@@ -46,7 +52,9 @@
   short_cv: true
   summary: Transformer architectures for vision-language and document analysis.
   highlights:
-    - Designed and implemented transformer architectures for vision-language and document analysis in PyTorch.
+    - >-
+      Designed and implemented transformer architectures for vision-language and document analysis
+      in PyTorch.
     - Supervised graduate students on design, code and experiments.
 
 - id: ets-phd
@@ -54,11 +62,17 @@
   org: ÉTS Montréal, Synchromedia Laboratory
   dates: 2019 – 2024
   short_cv: true
-  summary: Attention architectures for handwriting recognition and page layout; ran the lab’s GPU resources.
+  summary: >-
+    Attention architectures for handwriting recognition and page layout; ran the lab’s GPU
+    resources.
   highlights:
-    - Designed hierarchical and joint-attention architectures for document layout analysis, handwriting recognition and vision-language modelling.
+    - >-
+      Designed hierarchical and joint-attention architectures for document layout analysis,
+      handwriting recognition and vision-language modelling.
     - Developed pipelines to validate and convert ground-truth annotations.
-    - Administered the laboratory’s GPU resources from 2020 and trained models on Digital Research Alliance of Canada and Calcul Québec clusters (Narval, Niagara, Mist).
+    - >-
+      Administered the laboratory’s GPU resources from 2020 and trained models on Digital Research
+      Alliance of Canada and Calcul Québec clusters (Narval, Niagara, Mist).
     - Built the laboratory’s public website (2022).
 
 - id: kau-council

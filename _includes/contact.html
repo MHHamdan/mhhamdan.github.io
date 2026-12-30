@@ -1,8 +1,11 @@
-<ul class="contact" aria-label="Profiles and contact">
-          <li class="print-inline">{{ include.me.location }}</li>
-          {%- if include.me.email %}
-          <li><a href="mailto:{{ include.me.email }}"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>Email<span class="print-url">{{ include.me.email }}</span></a></li>
-          {%- endif %}{% for l in include.me.links %}
-          <li><a href="{{ l.url }}"><svg class="icon" aria-hidden="true"><use href="#i-{{ l.icon }}"/></svg>{{ l.label }}<span class="print-url">{{ l.url | remove: "https://" | remove: "www." }}</span></a></li>
-          {%- endfor %}
+<ul class="contact" aria-label="Profiles and contact"{% include ref.html field="profile/links" %}>
+          {%- if include.me.location %}
+          <li class="print-inline">{{ include.me.location | escape }}</li>
+          {%- endif %}{% if include.me.email %}
+          <li><a href="mailto:{{ include.me.email | escape }}"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>Email<span class="print-url">{{ include.me.email | escape }}</span></a></li>
+          {%- endif %}{% if include.me.phone %}
+          <li><a href="tel:{{ include.me.phone | remove: " " | escape }}"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>{{ include.me.phone | escape }}<span class="print-url">{{ include.me.phone | escape }}</span></a></li>
+          {%- endif %}{% for l in include.me.links %}{% if l.url %}
+          <li><a href="{{ l.url | relative_url | escape }}"><svg class="icon" aria-hidden="true"><use href="#i-{{ l.icon | default: 'link' }}"/></svg>{{ l.label | escape }}<span class="print-url">{{ l.url | remove: "https://" | remove: "http://" | remove: "www." | escape }}</span></a></li>
+          {%- endif %}{% endfor %}
         </ul>

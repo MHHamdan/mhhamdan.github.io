@@ -1,18 +1,21 @@
 # Papers, newest first. This one list feeds the home page, the full CV and the portfolio page.
 #
-#   authors     plain text; your own name is set in bold automatically
+#   authors     plain text; the name in profile.yml, and its name_variants, are set in bold
 #   venue       short name, as shown on the home and portfolio pages
 #   venue_full  optional longer name for the full CV
 #   kind        journal, conference, workshop or preprint
 #   status      optional, for example "Accepted" or "Under review"
 #   pages       optional: page range or article number
-#   short_cv: true   also shows the paper on the home page
+#   short_cv: true     also shows the paper on the short CV
+#   full_cv: false     hides it from the full CV; portfolio: false hides it from the portfolio
 
 - id: calidoc
   title: "CaliDoc: Calibrated Field-Level Risk and Annotation Auditing for Document Information Extraction"
   authors: Mohammed Hamdan, Mohamed Cheriet
   venue: WACV 2027 · Evaluations and Datasets Track
-  venue_full: IEEE/CVF Winter Conference on Applications of Computer Vision (WACV 2027), Evaluations and Datasets Track
+  venue_full: >-
+    IEEE/CVF Winter Conference on Applications of Computer Vision (WACV 2027), Evaluations and
+    Datasets Track
   kind: conference
   status: Accepted, oral presentation
   year: 2027
@@ -21,7 +24,9 @@
   short_cv: true
 
 - id: sage
-  title: "SAGE: A Stabilize-Assess-Govern-Enforce Framework for Deployment-Oriented Evaluation of LLM-Based Autonomous Agents"
+  title: >-
+    SAGE: A Stabilize-Assess-Govern-Enforce Framework for Deployment-Oriented Evaluation of
+    LLM-Based Autonomous Agents
   authors: Mohammed Hamdan, Vincenzo Dentamaro, Giuseppe Pirlo, Mohamed Cheriet
   venue: IEEE Transactions on Artificial Intelligence
   kind: journal
@@ -34,7 +39,9 @@
   title: "MARL-IoTP: Heterogeneous Multi-Agent Learning for Perception-Aware Edge Orchestration"
   authors: Mohammed Hamdan, Ahmed Bali, Fares Ghaleb, Mohamed Cheriet
   venue: ICPRAI 2026
-  venue_full: International Conference on Pattern Recognition and Artificial Intelligence (ICPRAI 2026), Montréal
+  venue_full: >-
+    International Conference on Pattern Recognition and Artificial Intelligence (ICPRAI 2026),
+    Montréal
   kind: conference
   status: Oral presentation
   year: 2026
@@ -42,7 +49,9 @@
   code: https://github.com/MHHamdan/MARL_for_IoT
 
 - id: curriculum-learning
-  title: "Architecture-Agnostic Curriculum Learning for Document Understanding: Empirical Evidence from Text-Only and Multimodal Paradigms"
+  title: >-
+    Architecture-Agnostic Curriculum Learning for Document Understanding: Empirical Evidence from
+    Text-Only and Multimodal Paradigms
   authors: Mohammed Hamdan, Vincenzo Dentamaro, Giuseppe Pirlo, Mohamed Cheriet
   venue: ICAART 2026
   venue_full: International Conference on Agents and Artificial Intelligence (ICAART 2026), vol. 1, Marbella
@@ -54,7 +63,9 @@
   short_cv: true
 
 - id: adaptive-fusion
-  title: Adaptive Multi-Scale Feature Fusion for Paragraph-Level Handwritten Text Recognition via Spatial Attention
+  title: >-
+    Adaptive Multi-Scale Feature Fusion for Paragraph-Level Handwritten Text Recognition via Spatial
+    Attention
   authors: Baha Edine Harrath, Mohammed Hamdan, Mohamed Cheriet
   venue: WACV 2026 Workshops · VisionDocs
   venue_full: IEEE/CVF WACV 2026 Workshops (VisionDocs)
@@ -64,7 +75,9 @@
   url: https://doi.org/10.1109/WACVW68408.2026.00080
 
 - id: hand
-  title: "HAND: Hierarchical Attention Network for Multi-Scale Handwritten Document Recognition and Layout Analysis"
+  title: >-
+    HAND: Hierarchical Attention Network for Multi-Scale Handwritten Document Recognition and Layout
+    Analysis
   authors: Mohammed Hamdan, Abderrahmane Rahiche, Mohamed Cheriet
   venue: arXiv
   venue_full: arXiv:2412.18981
@@ -84,7 +97,9 @@
   code: https://github.com/MHHamdan/htrjand
 
 - id: word-spotting
-  title: Handwriting Word Spotting in the Space of Difference between Representations Using Vision Transformers
+  title: >-
+    Handwriting Word Spotting in the Space of Difference between Representations Using Vision
+    Transformers
   authors: Mohamed Mhiri, Mohammed Hamdan, Mohamed Cheriet
   venue: Pattern Recognition Letters 174
   kind: journal
@@ -93,7 +108,9 @@
   url: https://doi.org/10.1016/j.patrec.2023.08.008
 
 - id: resnest-transformer
-  title: "ResneSt-Transformer: Joint Attention Segmentation-Free for End-to-End Handwriting Paragraph Recognition Model"
+  title: >-
+    ResneSt-Transformer: Joint Attention Segmentation-Free for End-to-End Handwriting Paragraph
+    Recognition Model
   authors: Mohammed Hamdan, Mohamed Cheriet
   venue: Array 19
   kind: journal
@@ -113,7 +130,9 @@
   short_cv: true
 
 - id: multi-speed-transformer
-  title: Multi-Speed Transformer Network for Neurodegenerative Disease Assessment and Activity Recognition
+  title: >-
+    Multi-Speed Transformer Network for Neurodegenerative Disease Assessment and Activity
+    Recognition
   authors: Mohamed Cheriet, Vincenzo Dentamaro, Mohammed Hamdan, Donato Impedovo, Giuseppe Pirlo
   venue: Computer Methods and Programs in Biomedicine 230
   kind: journal

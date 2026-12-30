@@ -1,0 +1,22 @@
+{%- comment -%} A section you added yourself: its entries are in custom.yml, under its id. {%- endcomment -%}
+{%- assign items = site.data.custom[include.id] -%}
+{%- if include.view == "short" %}{% assign items = items | where: "short_cv", true %}{% else %}{% assign items = items | where_exp: "i", "i.full_cv != false" %}{% endif -%}
+{%- assign dated = items | where_exp: "i", "i.dates" -%}
+{%- if items.size > 0 -%}
+      <section class="cv-section" id="{{ include.id }}" aria-labelledby="{{ include.id }}-title">
+        <header><h2 id="{{ include.id }}-title">{{ include.title | escape }}</h2></header>
+        <div>
+          {%- for i in items %}
+          <article class="entry custom{% if dated.size == 0 %} undated{% endif %}{% if include.view == 'short' %} role{% endif %}"{% include ref.html of=i %}>
+            {%- if dated.size > 0 %}
+            <p class="when">{{ i.dates | escape }}</p>
+            {%- endif %}
+            <div>
+              {% if i.title %}<h3>{% include linked.html url=i.url text=i.title %}</h3>{% endif %}{% if i.org %}<p class="org">{{ i.org | escape }}</p>{% endif %}{% if i.text %}<p class="what">{% include md.html text=i.text %}</p>{% endif %}
+              {% if i.points.size > 0 and include.view != "short" %}<ul>{% for t in i.points %}<li>{% include md.html text=t %}</li>{% endfor %}</ul>{% endif %}
+            </div>
+          </article>
+          {%- endfor %}
+        </div>
+      </section>
+{%- endif -%}

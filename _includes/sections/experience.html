@@ -1,0 +1,49 @@
+{%- comment -%} Roles, from experience.yml. {%- endcomment -%}
+{%- if include.view == "short" -%}
+  {%- assign roles = site.data.experience | where: "short_cv", true -%}
+  {%- if roles.size > 0 -%}
+      <section class="cv-section" id="experience" aria-labelledby="experience-title">
+        <header><h2 id="experience-title">{{ include.title | escape }}</h2><a class="section-link" href="{{ '/cv/#experience' | relative_url }}">Roles in detail</a></header>
+        <div>
+          {%- for r in roles %}
+          <article class="entry role"{% include ref.html of=r %}>
+            <p class="when">{{ r.dates | escape }}</p>
+            <div><h3><a href="{{ '/cv/#' | append: r.id | relative_url }}">{{ r.role | escape }}</a></h3><p class="org">{{ r.org | escape }}</p>{% if r.summary %}<p class="what">{% include md.html text=r.summary %}</p>{% endif %}</div>
+          </article>
+          {%- endfor %}
+        </div>
+      </section>
+  {%- endif -%}
+{%- else -%}
+  {%- assign roles = site.data.experience | where_exp: "r", "r.full_cv != false" -%}
+  {%- assign earlier = roles | where: "earlier", true -%}
+  {%- if roles.size > 0 -%}
+      <section class="cv-section" id="experience" aria-labelledby="experience-title">
+        <header><h2 id="experience-title">{{ include.title | escape }}</h2></header>
+        <div>
+          {%- for r in roles %}{% unless r.earlier %}
+          <article class="entry" id="{{ r.id }}"{% include ref.html of=r %}>
+            <p class="when">{{ r.dates | escape }}</p>
+            <div>
+              <h3>{{ r.role | escape }}</h3>
+              <p class="org">{{ r.org | escape }}{% if r.place %}, {{ r.place | escape }}{% endif %}</p>
+              {% if r.highlights.size > 0 %}<ul>{% for h in r.highlights %}<li>{% include md.html text=h %}</li>{% endfor %}</ul>{% endif %}
+            </div>
+          </article>
+          {%- endunless %}{% endfor %}
+          {%- if earlier.size > 0 %}
+          <h3 class="sub">Earlier roles</h3>
+          {%- for r in earlier %}
+          <article class="entry line" id="{{ r.id }}"{% include ref.html of=r %}>
+            <p class="when">{{ r.dates | escape }}</p>
+            <p><strong>{{ r.role | escape }}</strong>{% if r.org %}, {{ r.org | escape }}{% endif %}{% if r.place %}, {{ r.place | escape }}{% endif %}</p>
+          </article>
+          {%- endfor %}{% endif %}
+          {%- if site.data.profile.mentoring %}
+          <h3 class="sub">Mentoring</h3>
+          <p class="note"{% include ref.html field="profile/mentoring" %}>{% include md.html text=site.data.profile.mentoring %}</p>
+          {%- endif %}
+        </div>
+      </section>
+  {%- endif -%}
+{%- endif -%}

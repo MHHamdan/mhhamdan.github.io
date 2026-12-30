@@ -1,0 +1,19 @@
+/* Only for the preview in the editor: the sheet, the ends of the pages, and the box around what is being edited. */
+html { overflow: hidden; scroll-behavior: auto; }
+.site-header { position: static; }
+.on-paper body { position: relative; width: var(--text-width); margin: 0 14mm; padding: 11mm 0; }
+body { position: relative; }
+.pointed { outline: 1px solid var(--accent-line); outline-offset: 4px; cursor: pointer; }
+.on-paper a { cursor: pointer; }
+
+.picked { position: absolute; z-index: 5; border: 1.5px solid var(--accent-note); pointer-events: none; }
+.picked::before, .picked::after { content: ""; position: absolute; width: 5px; height: 5px; background: var(--accent-note); }
+.picked::before { left: -3px; top: -3px; }
+.picked::after { right: -3px; bottom: -3px; }
+.picked span { position: absolute; right: -1.5px; bottom: 100%; padding: 2.5px 6px 3px; background: var(--accent-note); color: #fff; font: 500 10px/1.2 var(--sans); letter-spacing: 0; word-spacing: normal; white-space: nowrap; }
+
+.page-end { position: absolute; z-index: 4; left: 0; right: 0; border-top: 1px dashed #8b9186; pointer-events: none; }
+.on-paper .page-end { left: -14mm; right: -14mm; }
+.page-end span { position: absolute; right: 0; top: 0; padding: 2px 8px 3px; background: #e6e8e1; color: #535750; font: 500 10px/1.3 var(--sans); letter-spacing: 0; word-spacing: normal; }
+.page-end.over { border-top: 2px solid var(--accent); background: repeating-linear-gradient(135deg, transparent 0 7px, rgba(189, 65, 44, .13) 7px 8.5px); background: repeating-linear-gradient(135deg, transparent 0 7px, oklch(from var(--accent) l c h / .15) 7px 8.5px); }
+.page-end.over span { background: var(--accent); color: #fff; }

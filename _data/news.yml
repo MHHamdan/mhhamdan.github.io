@@ -1,4 +1,4 @@
-# Updates on the home page. Copy an entry, change the date and the text, and commit.
+# Updates on the short CV page. Copy an entry, change the date and the text, and commit.
 # Any order works: the page sorts by date, shows the newest five and folds the rest away.
 #   date: 2027-01-08, or just 2027-01 if the day does not matter
 #   text: plain text or Markdown links, [like this](https://example.com)
@@ -10,8 +10,8 @@
 
 - date: 2026-12-11
   text: >-
-    Released [HAND](https://github.com/MHHamdan/HAND) with trained models for German, French, English
-    and Arabic handwriting, and a notebook to try them on your own scans.
+    Released [HAND](https://github.com/MHHamdan/HAND) with trained models for German, French,
+    English and Arabic handwriting, and a notebook to try them on your own scans.
 
 - date: 2026-12
   text: >-
@@ -40,20 +40,21 @@
 
 - date: 2026-10-04
   text: >-
-    Released [FasterHAND](https://github.com/MHHamdan/Faster-HAND) with trained weights for READ 2016
-    and a demo.
+    Released [FasterHAND](https://github.com/MHHamdan/Faster-HAND) with trained weights for READ
+    2016 and a demo.
 
 - date: 2026-09-01
   text: >-
-    Released the [SAGE](https://github.com/MHHamdan/SAGE) reference implementation, which accompanies
-    our [IEEE Transactions on Artificial Intelligence paper](https://doi.org/10.1109/TAI.2026.3731348).
+    Released the [SAGE](https://github.com/MHHamdan/SAGE) reference implementation, which
+    accompanies our [IEEE Transactions on Artificial Intelligence
+    paper](https://doi.org/10.1109/TAI.2026.3731348).
 
 - date: 2026-06
-  text: >-
-    Presented [MARL-IoTP](https://doi.org/10.2139/ssrn.6517702) at ICPRAI 2026 in Montréal.
+  text: Presented [MARL-IoTP](https://doi.org/10.2139/ssrn.6517702) at ICPRAI 2026 in Montréal.
 
 - date: 2026-03
   text: >-
-    Two papers published: [curriculum learning for document understanding](https://doi.org/10.5220/0014655300004052)
-    at ICAART 2026, and [paragraph-level handwriting recognition](https://doi.org/10.1109/WACVW68408.2026.00080)
-    at the WACV 2026 VisionDocs workshop.
+    Two papers published: [curriculum learning for document
+    understanding](https://doi.org/10.5220/0014655300004052) at ICAART 2026, and [paragraph-level
+    handwriting recognition](https://doi.org/10.1109/WACVW68408.2026.00080) at the WACV 2026
+    VisionDocs workshop.

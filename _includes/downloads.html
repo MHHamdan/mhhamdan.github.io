@@ -1,0 +1,5 @@
+{%- comment -%} The PDF and Word buttons of a CV; view is "short" or "full". assets/site.js makes them work. {%- endcomment -%}
+<div class="downloads requires-js{% if include.view == 'full' %} strong{% endif %}" role="group" aria-label="Download the {{ include.view }} CV">
+            <button type="button" data-print="{{ include.view }}" aria-label="Save the {{ include.view }} CV as PDF"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>PDF</button>
+            <button type="button" data-word="{{ include.view }}" aria-label="Download the {{ include.view }} CV as a Word file">Word</button>
+          </div>

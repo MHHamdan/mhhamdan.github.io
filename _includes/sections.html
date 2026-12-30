@@ -1,0 +1,17 @@
+{%- comment -%}
+  The sections of one CV, in the order of _data/sections.yml; view is "short" or "full".
+  Each section has a file in sections/. One without a file is your own, with entries in custom.yml.
+  A section with nothing to show is left out, and "contents" collects the links to the others.
+{%- endcomment -%}
+{%- assign built_in = "profile experience education publications projects awards skills certifications courses" | split: " " -%}
+{%- assign contents = "" -%}
+{%- for s in site.data.sections[include.view] %}{% unless s.hidden -%}
+  {%- capture section_html -%}
+    {%- if built_in contains s.id %}{% include sections/{{ s.id }}.html view=include.view title=s.title %}{% else %}{% include sections/custom.html view=include.view title=s.title id=s.id %}{% endif -%}
+  {%- endcapture -%}
+  {%- assign section_html = section_html | strip -%}
+  {%- if section_html != "" %}
+      {{ section_html }}
+    {%- capture contents %}{{ contents }}<a href="#{{ s.id }}">{{ s.title | escape }}</a>{% endcapture -%}
+  {%- endif -%}
+{%- endunless %}{% endfor %}

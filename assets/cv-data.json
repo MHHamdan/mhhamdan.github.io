@@ -1,0 +1,14 @@
+---
+# Everything in _data/, for the editor and the Word export. GitHub Pages rebuilds it on every commit.
+---
+{
+  "format": "cv-site",
+  "version": 1,
+  "repository": {{ site.github.repository_nwo | jsonify }},
+  "branch": {{ site.branch | default: "main" | jsonify }},
+  "revision": {{ site.github.build_revision | jsonify }},
+  "base": {{ '/' | relative_url | jsonify }},
+  "address": {{ '/' | absolute_url | jsonify }},
+  "templates": [{% assign first = true %}{% for f in site.static_files %}{% if f.path contains "/_includes/" %}{% unless first %}, {% endunless %}{% assign first = false %}{{ f.path | remove_first: "/_includes/" | jsonify }}{% endif %}{% endfor %}],
+  "data": {{ site.data | jsonify }}
+}

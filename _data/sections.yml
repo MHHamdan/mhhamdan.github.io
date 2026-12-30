@@ -1,0 +1,22 @@
+# The sections of each CV, in order. Rename a heading with "title"; "hidden: true" switches a section off.
+#   short   the short CV (/)
+#   full    the full CV (/cv/)
+# Built in: profile, experience, education, publications, projects, awards, skills, certifications,
+# courses. Any other id is a section of your own, and its entries are in custom.yml.
+short:
+  - {id: experience, title: Experience}
+  - {id: publications, title: Selected publications}
+  - {id: projects, title: Selected projects}
+  - {id: education, title: Education}
+  - {id: skills, title: Skills}
+  - {id: certifications, title: Certifications}
+full:
+  - {id: profile, title: Profile}
+  - {id: experience, title: Experience}
+  - {id: education, title: Education}
+  - {id: publications, title: Publications}
+  - {id: projects, title: Projects}
+  - {id: awards, title: Awards}
+  - {id: skills, title: Skills}
+  - {id: certifications, title: Certifications}
+  - {id: courses, title: Courses}

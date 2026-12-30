@@ -1,0 +1,50 @@
+{
+  "format": "cv-site",
+  "version": 1,
+  "data": {
+    "profile": {
+      "name": "Your Name",
+      "headline": "What you do",
+      "tagline": "The two or three things you work on",
+      "location": "City, Country",
+      "lead": "One or two sentences about you for the short CV. Say what you do and what you are good at.",
+      "summary": "A longer profile for the full CV: your field, the results you are proud of, and what you want to do next. You can link to your work, [like this](https://example.com).",
+      "interests_title": "Interests",
+      "interests": ["An interest", "Another interest"],
+      "links": [
+        { "label": "GitHub", "icon": "github", "url": "https://github.com/" },
+        { "label": "LinkedIn", "icon": "linkedin", "url": "https://www.linkedin.com/in/" }
+      ],
+      "languages": [{ "name": "English", "level": "native" }]
+    },
+    "experience": [
+      { "id": "current-role", "role": "Your current job", "org": "Employer", "place": "City", "dates": "2025 – present", "short_cv": true, "summary": "One line about the job, for the short CV.", "highlights": ["Start with a verb and say what changed because of your work.", "Add a number where you can: how many, how much faster, how much less."] },
+      { "id": "earlier-role", "role": "An earlier job", "org": "Another employer", "place": "City", "dates": "2021 – 2025", "short_cv": true, "summary": "One line about this job.", "highlights": ["A result you are proud of."] }
+    ],
+    "education": [{ "degree": "Your degree in your subject", "school": "University, City", "dates": "2017 – 2021", "short_cv": true, "notes": ["Thesis: *Its title*."] }],
+    "publications": [],
+    "projects": [{ "id": "first-project", "name": "A project", "url": "https://github.com/", "tag": "Open source · 2026", "short_cv": true, "summary": "One line that says what it does and for whom." }],
+    "certifications": [{ "name": "A certificate", "by": "Who issued it", "year": 2026, "short_cv": true }],
+    "courses": [],
+    "skills": [
+      { "group": "Main skills", "items": "First, second, third", "short_cv": true },
+      { "group": "Tools", "items": "First, second, third", "short_cv": true }
+    ],
+    "awards": [],
+    "news": [{ "date": "2026-12", "text": "Started this site. Write your own update here." }],
+    "custom": {},
+    "sections": {
+      "short": [
+        { "id": "experience", "title": "Experience" }, { "id": "publications", "title": "Selected publications" }, { "id": "projects", "title": "Selected projects" },
+        { "id": "education", "title": "Education" }, { "id": "skills", "title": "Skills" }, { "id": "certifications", "title": "Certifications" }
+      ],
+      "full": [
+        { "id": "profile", "title": "Profile" }, { "id": "experience", "title": "Experience" }, { "id": "education", "title": "Education" }, { "id": "publications", "title": "Publications" }, { "id": "projects", "title": "Projects" },
+        { "id": "awards", "title": "Awards" }, { "id": "skills", "title": "Skills" }, { "id": "certifications", "title": "Certifications" }, { "id": "courses", "title": "Courses" }
+      ]
+    },
+    "theme": { "accent": "#2f5fa8", "fonts": "instrument", "paper": "letter", "short_size": 9.6, "full_size": 9.8 },
+    "portfolio": { "projects_title": "Projects", "more_title": "All projects", "publications_title": "Publications", "about_title": "About me", "about_lead": "Who you are, in one or two sentences.", "about": "What you worked on before, and what you are working on now." },
+    "pages": { "short": {} }
+  }
+}

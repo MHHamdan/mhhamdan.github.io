@@ -1,0 +1,7 @@
+{%- assign me = site.data.profile -%}
+  <footer class="site-footer shell">
+    <div class="footer-line"><a class="brand" href="{{ '/' | relative_url }}"><svg class="brand-mark" aria-hidden="true"><use href="#i-mark"/></svg><span>{{ me.name | escape }}</span></a><div class="footer-links">{% assign wanted = "github,scholar,linkedin" | split: "," %}{% for icon in wanted %}{% assign l = me.links | where: "icon", icon | first %}{% if l %}<a href="{{ l.url | escape }}">{{ l.label | escape }}</a>{% endif %}{% endfor %}<span class="updated">Updated {{ site.time | date: "%B %Y" }}</span><a class="edit-link" href="{{ '/editor/' | relative_url }}" rel="nofollow">Edit</a></div></div>
+    {%- if page.view == "portfolio" and site.data.portfolio.credits.size > 0 %}
+    <details class="credits"><summary>Image credits</summary><div>{% for c in site.data.portfolio.credits %}<p>{% include md.html text=c %}</p>{% endfor %}</div></details>
+    {%- endif %}
+  </footer>

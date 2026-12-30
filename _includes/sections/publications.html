@@ -1,0 +1,47 @@
+{%- comment -%} Papers, from publications.yml. The full CV groups them by kind and sorts them by year. {%- endcomment -%}
+{%- if include.view == "short" -%}
+  {%- assign papers = site.data.publications | where: "short_cv", true -%}
+  {%- assign all_papers = site.data.publications | where_exp: "p", "p.full_cv != false" -%}
+  {%- if papers.size > 0 -%}
+      <section class="cv-section" id="publications" aria-labelledby="publications-title">
+        <header><h2 id="publications-title">{{ include.title | escape }}</h2><a class="section-link" href="{{ '/cv/#publications' | relative_url }}">All {{ all_papers | size }} publications</a></header>
+        <div>
+          {%- for p in papers %}
+          <article class="entry paper"{% include ref.html of=p %}>
+            <p class="when">{{ p.year | escape }}</p>
+            <div><h3>{% include linked.html url=p.url text=p.title %}</h3><p class="org">{% include authors.html names=p.authors %}</p><p class="what">{% include venue.html paper=p %}</p></div>
+          </article>
+          {%- endfor %}
+        </div>
+      </section>
+  {%- endif -%}
+{%- else -%}
+  {%- assign all_papers = site.data.publications | where_exp: "p", "p.full_cv != false" -%}
+  {%- if all_papers.size > 0 -%}
+      {%- assign scholar = site.data.profile.links | where: "icon", "scholar" | first -%}
+      {%- assign kinds = "journal,conference,workshop,preprint,other" | split: "," %}{% assign names = "Journal articles,Conference papers,Workshop papers,Preprints,Other publications" | split: "," -%}
+      {%- comment -%} "other" collects any kind that is not in the list, so a typo cannot hide a paper. {%- endcomment -%}
+      {%- assign others = "" | split: "" %}{% for p in all_papers %}{% unless kinds contains p.kind %}{% assign others = others | push: p %}{% endunless %}{% endfor -%}
+      <section class="cv-section" id="publications" aria-labelledby="publications-title">
+        <header><h2 id="publications-title">{{ include.title | escape }}</h2>{% if scholar %}<a class="section-link" href="{{ scholar.url | escape }}"><svg class="icon" aria-hidden="true"><use href="#i-scholar"/></svg>{{ scholar.label | escape }}</a>{% endif %}</header>
+        <div>
+          {%- if site.data.profile.citations %}
+          <p class="note"{% include ref.html field="profile/citations" %}>{% include md.html text=site.data.profile.citations %}</p>
+          {%- endif %}
+          {%- for kind in kinds %}{% assign papers = all_papers | where: "kind", kind %}{% if kind == "other" %}{% assign papers = papers | concat: others %}{% endif %}{% if papers.size > 0 %}
+          <h3 class="sub">{{ names[forloop.index0] }}</h3>
+          {%- assign years = papers | group_by: "year" | sort: "name" | reverse %}{% for y in years %}{% for p in y.items %}
+          <article class="entry paper" id="pub-{{ p.id }}"{% include ref.html of=p %}>
+            <p class="when">{{ p.year | escape }}</p>
+            <div>
+              <h4>{% include linked.html url=p.url text=p.title %}</h4>
+              <p class="org">{% include authors.html names=p.authors %}</p>
+              <p class="what">{% assign venue = p.venue_full | default: p.venue %}{{ venue | escape }}{% if p.pages %}, <span class="nowrap">{{ p.pages | escape }}</span>{% endif %}{% if p.status %}{% if venue %}. {% endif %}{{ p.status | escape }}{% endif %}</p>
+              {% if p.url or p.code %}<p class="refs">{% if p.url %}<a href="{{ p.url | escape }}">{{ p.url | remove: "https://" | escape }}</a>{% endif %}{% if p.code %}<a href="{{ p.code | escape }}">Code</a>{% endif %}</p>{% endif %}
+            </div>
+          </article>
+          {%- endfor %}{% endfor %}{% endif %}{% endfor %}
+        </div>
+      </section>
+  {%- endif -%}
+{%- endif -%}

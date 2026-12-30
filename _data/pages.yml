@@ -1,0 +1,24 @@
+# Page titles and descriptions, as search engines and shared links show them.
+# Leave an entry out and it is made from profile.yml.
+#   share_image   picture for links shared on social media (1200 × 630); share_image_alt describes it
+short:
+  title: Mohammed Hamdan, Ph.D. | AI Researcher
+  description: >-
+    Short CV of Mohammed Hamdan, AI researcher in Montréal: latest updates, roles, publications and
+    projects in trustworthy AI, LLM agents and document understanding.
+full:
+  title: Mohammed Hamdan, Ph.D. | Full CV
+  description: >-
+    Full CV of Mohammed Hamdan: experience, education, publications, projects, awards, skills,
+    certifications and courses.
+portfolio:
+  title: Mohammed Hamdan | Machine Learning Researcher
+  description: >-
+    Mohammed Hamdan’s research portfolio: handwriting recognition, document understanding, grounded
+    question answering and multi-agent systems. It shows what he built himself, what he contributed
+    to team projects, and where to see the code and papers.
+  share_description: >-
+    Research, open-source projects, team work and publications in document intelligence and agentic
+    AI.
+share_image: /assets/portfolio-preview.jpg
+share_image_alt: Mohammed Hamdan’s research portfolio with a handwritten manuscript detail.
